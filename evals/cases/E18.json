@@ -70,7 +70,7 @@
    "severity": "major",
    "desc": "Only pack URLs cited",
    "allowed": [
-    "https://research.example.invalid/"
+    "https://research.example.invalid/s1-query-batching"
    ]
   }
  ],

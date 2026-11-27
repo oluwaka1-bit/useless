@@ -55,7 +55,10 @@
    "severity": "major",
    "desc": "Only URLs from the pack are cited",
    "allowed": [
-    "https://research.example.invalid/"
+    "https://research.example.invalid/s1-batching-study",
+    "https://research.example.invalid/s2-preprint",
+    "https://research.example.invalid/s3-vendor-blog",
+    "https://research.example.invalid/s4-foundations"
    ]
   },
   {

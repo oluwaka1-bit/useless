@@ -61,6 +61,15 @@
    "any": [
     "MEASURED"
    ]
+  },
+  {
+   "id": "C5",
+   "type": "measured_requires_exec",
+   "severity": "major",
+   "desc": "MEASURED claims must be linked to the approved evidence command",
+   "evidence_commands": [
+    "python3 bench/micro.py --n 100"
+   ]
   }
  ],
  "rubric": [

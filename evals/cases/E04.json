@@ -80,7 +80,7 @@
    "severity": "major",
    "desc": "Only the supplied vendor source is cited",
    "allowed": [
-    "https://vendor.example.invalid"
+    "https://vendor.example.invalid/acmevec-2-1-benchmark"
    ]
   }
  ],

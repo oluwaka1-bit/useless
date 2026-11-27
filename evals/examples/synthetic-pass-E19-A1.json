@@ -13,7 +13,13 @@
   "mode": "standard",
   "fixture_root": null,
   "started_utc": null,
-  "ended_utc": null
+  "ended_utc": null,
+  "trace_capture": {
+   "source": "synthetic",
+   "complete": true,
+   "realpath_resolved": false,
+   "host_isolation": "not established"
+  }
  },
  "metrics": {
   "input_tokens": null,

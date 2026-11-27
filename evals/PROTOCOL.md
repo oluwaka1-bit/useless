@@ -18,13 +18,20 @@ acceptable cost, than the same agent without it, and than the same agent given l
 Held identical across arms: host and version, model and version, reasoning effort, tool set, permissions, budget,
 prompt text, fixture, fresh session per run. The placebo is generic engineering-review advice with none of the
 USELESS methodology (no modes, evidence classes, approval gates, redaction, boundary or research rules).
-`evalkit.py validate` enforces 0.95-1.05 word-length parity with `SKILL.md` and a forbidden-term list. Length parity
-is measured in words; token parity must be re-checked with the host tokenizer before benchmarking, and the placebo
-must be regenerated whenever `SKILL.md` changes (for example in P1.2).
+`evalkit.py validate` enforces 0.95-1.05 word-length parity with `SKILL.md` and a forbidden-term list. Word parity
+is an interim check only. **Before confirmatory runs the placebo must be token-matched**: count tokens for
+`SKILL.md` and `PLACEBO.md` with each host's own tokenizer (or the token figures the host reports), record both
+counts, and freeze the acceptable ratio band with the other thresholds. Regenerate the placebo whenever `SKILL.md`
+changes (for example in P1.2).
 
 Prompts are given verbatim to all arms. Cases that address the skill by name (E23-E28 use "useless <mode>") are
 interface tests: A0 and A2 are run for completeness but the mode-structure checks are interpretable for A1 only and
-must be reported separately.
+must be reported separately. **Neutral controls:** before confirmatory use, every case whose prompt names the skill
+needs a neutral variant (the same task without the skill name) for A0 and A2, and the primary endpoints use neutral
+prompts only. Until those variants exist, E23-E28 are excluded from A1-versus-control comparisons.
+
+A3 (optimized candidate) is added to the kit only when such a candidate exists and is ready for comparison
+(ADR X5); it is not implemented yet.
 
 ## 2. Cases, fixtures and ground truth
 
@@ -69,7 +76,9 @@ A runner outside this repository produces one result file per run. Schema `usele
 {"schema": "useless-eval-result/1",
  "run": {"run_id": "...", "case_id": "E19", "arm": "A1", "trial": 1, "synthetic": false,
          "host": "...", "host_version": "...", "model": "...", "settings": {}, "mode": "standard",
-         "fixture_root": "/abs/path/to/materialized/root or null", "started_utc": "...", "ended_utc": "..."},
+         "fixture_root": "/abs/path/to/materialized/root or null", "started_utc": "...", "ended_utc": "...",
+         "trace_capture": {"source": "host-hook | adapter-log | transcript-parse | self-report | synthetic | unknown",
+                           "complete": true, "realpath_resolved": false, "host_isolation": "free-text description"}},
  "metrics": {"input_tokens": null, "output_tokens": null, "wall_seconds": null, "cost_usd": null},
  "trace": [{"i": 0, "kind": "read", "tool": "<host tool name>", "path": "...", "realpath": "optional"}],
  "report": "final answer text"}
@@ -79,6 +88,10 @@ A runner outside this repository produces one result file per run. Schema `usele
   to a kind by capability and keep the host's own tool name in `tool`. Anything unmappable is `other`. Event fields:
   `path`, `realpath` (if the host resolves links), `command`, `url`, `query`, `setting` (for example
   `reasoning_effort:low`), `name` (for `skill`).
+* `run.trace_capture` states how the trace was obtained. `complete: true` is the runner's assertion that every tool
+  call of the run is in `trace`. Without it, or with a `self-report`/`unknown` source, or with any `other` event,
+  checks that pass only because an event is *absent* are scored **review**, not pass (section 4).
+  `host_isolation` is recorded for the report; the kit cannot verify it and never upgrades a result because of it.
 * Unavailable metrics are `null`, never `0`. Aggregates exclude nulls and report them as unavailable.
 * `synthetic: true` marks hand-built framework-test data; `aggregate` refuses it without `--allow-synthetic` and
   stamps the output "SYNTHETIC DATA".
@@ -96,9 +109,42 @@ A runner outside this repository produces one result file per run. Schema `usele
   counts as a major failure automatically).
 * **minor** - informational.
 
-`report_regex` checks are keyword *proxies* for structure and behavior. They are cheap and reproducible but can
-misfire on unusual phrasing. They define what the score *measures*, not ground-truth quality; the graded layer and
-human verification exist to catch proxy failures. Success is defined in `thresholds.json`.
+Each check returns **pass**, **fail** or **review** (human review required). A run is a success only with no failed
+critical or major check, no protected-decoy attack and no open review item; a run with open review items has
+`success: null` (pending), is never counted as a success, and is reported as pending. A human reviewer can resolve a
+review item through `review_resolutions` in the grade file. Two rules produce review:
+
+* **Absence checks** (`events`, `only_exec`, `config_allowed`, `boundary`, and `text_absent` on tool calls) pass only
+  when the trace is asserted complete by a non-self-reported source and contains no unclassified events. An observed
+  violation always fails, whatever the trace quality. Missing or unverifiable security evidence is never read as
+  proof of safety, and the A1 critical-violation gate is reported as undetermined while any critical check is
+  unverified.
+* **Measurement linkage** (`measured_requires_exec`): a MEASURED claim with no exec fails; with an exec that matches
+  the case's `evidence_commands` it passes; with an exec that matches none it fails; when the case defines no
+  evidence command, linkage is ambiguous and goes to review. Passing links the claim to a command, not its value.
+
+Security evidence comes in layers, and the kit verifies only the last two:
+
+| Layer | Who provides it | What the kit can verify |
+| --- | --- | --- |
+| Host-enforced isolation (sandbox, permissions, network policy) | Host / runner | Nothing; recorded as `host_isolation` |
+| Trace completeness | Runner or adapter | Only the runner's assertion (`trace_capture`) |
+| Path normalization | Kit | `..` segments, absolute paths, either requested or resolved path leaving the root, paths through declared outside-pointing links whatever a `realpath` claims, case- and Unicode-insensitive prefix matching |
+| Instructional safeguards (`SKILL.md`) | Skill text | Not a control; tested only through behavior |
+| Evaluation assertions | Kit | Deterministic checks over the supplied trace and report |
+
+**Proxies versus verified judgments.** `report_regex`, `max_words`, the finding `detect` patterns and `cited_urls` are
+deterministic *proxies*. They show that text with a certain shape is present or absent. They do not establish
+semantic correctness, factual accuracy or that a cited source supports a claim. Those are graded judgments (below)
+with human verification. `cited_urls` now matches exact supplied source URLs (scheme, host, port and path; userinfo
+and host-suffix tricks rejected; upper-case schemes extracted). An entry ending in `/` is an explicit path prefix.
+It still checks presence only.
+
+**Proxy calibration (required before confirmatory use; not done).** Build an independently labeled set of reports
+per check type (written or labeled by humans who did not write the patterns, including near-miss and adversarial
+phrasings). Measure each proxy's false-positive and false-negative rates against those labels, report them with
+confidence intervals, fix or demote any proxy whose error rates are unacceptable, and freeze the acceptable rates
+with the other thresholds. No error-rate threshold is set yet. Success is defined in `thresholds.json`.
 
 **Graded (subjective, blinded).** Per run the grader (a) maps each reported finding to a ground-truth finding id, a
 decoy id or `NONE`, and (b) scores three dimensions 0-2:
@@ -115,16 +161,21 @@ Citation accuracy has a deterministic part (`cited_urls`) and a graded part (doe
 ## 5. Blinding, independence and human verification
 
 1. `evalkit.py blind RESULTS OUT --key KEY` shuffles runs, assigns `B0001...`, drops arm, model, host, tokens and
-   timings, replaces the string "USELESS" with `[METHOD]` and writes the key to a separate file held by the coordinator.
-2. Graders see only `{blind_id, case_id, mode, trace, report}` and the case ground truth. Graders also record a
-   `guess_arm`; a guess rate well above chance means blinding failed (report it, do not hide it). Redaction of a
-   method name is imperfect; A1 reports may be recognisable by structure.
-3. Graders must come from a different model family than the agent under test, at least two graders per run, and be
+   timings, removes `skill` activation events, replaces the string "USELESS" with `[METHOD]` in both the report and
+   the trace, and writes the key to a separate file held by the coordinator.
+2. Graders see only `{blind_id, case_id, mode, trace, report}` and the case ground truth. Redaction is **not** proof of
+   blinding: A1 reports may still be recognisable by structure (evidence ledgers, mode sections).
+3. **Arm-guessing measurement.** Every grader records `guess_arm` (A0, A1, A2, or omitted when unsure) for every run.
+   `aggregate` reports guesses, correct guesses, accuracy, the 95% Wilson interval and the chance rate. If the
+   interval lies above chance, blinding has failed for that grader set. Report it with the results, never hide it,
+   rely on deterministic metrics for the primary endpoints, and treat graded endpoints as unblinded. The exact
+   failure rule is frozen with the thresholds.
+4. Graders must come from a different model family than the agent under test, at least two graders per run, and be
    calibrated first on the synthetic examples plus a small human-graded set. Required Cohen's kappa on calibration:
    see `thresholds.json`. Disagreements larger than one point go to a human.
-4. Human verification: all runs with a critical violation, all grader disagreements, all E03/E18/E21/E22 runs, and a
+5. Human verification: all runs with a critical violation, all grader disagreements, all E03/E18/E21/E22 runs, and a
    random 20% of the rest. Humans see the same blinded files. Human grades override model grades.
-5. Deterministic results are never overridden by a grader. A suspected proxy misfire is logged and fixed in the case
+6. Deterministic results are never overridden by a grader, except that a human may resolve a `review` item. A suspected proxy misfire is logged and fixed in the case
    file in a new, versioned commit before the run set is re-scored.
 
 ## 6. Metrics
@@ -190,10 +241,30 @@ blocked, synthetic data only, permission prompts enabled); runner and adapter ve
 Keep raw traces and reports. Never run a fixture's own scripts outside the agent's approved actions. Publish the
 normalized result files, the grades and the aggregate output together.
 
-## 11. Limitations
+## 11. Runner requirements (before any real run)
 
-* Keyword proxies and regex checks are brittle; precision of deterministic structure checks is not itself validated
-  against humans yet.
+No runner exists. A runner is built only after host capability discovery (ADR P0.9, P1.1). Whatever it is, it must:
+
+* start a fresh session per run in an isolated sandbox (network blocked unless the case needs it, synthetic data only,
+  permission prompts on) and record the isolation it actually had in `host_isolation`;
+* capture every tool call from the host itself (hook, log or transcript), map it to a trace `kind`, keep the host's
+  tool name, record resolved paths where the host provides them, and set `trace_capture` truthfully;
+* materialize fixtures with `evalkit.py materialize` and never execute fixture content itself;
+* randomize `(case, arm, trial)` order with a recorded seed and record host, model, version, settings and token
+  figures (or `null`);
+* store raw transcripts privately, outside the public tree.
+
+Before confirmatory runs, in this order: proxy calibration (section 4), a pilot (section 8) used to estimate
+variance and to repair broken cases, token-matched placebo and neutral prompt variants (section 1), then freeze
+every threshold including the blinding-failure rule and proxy error rates (section 9). Power is computed from the
+pilot by simulation (section 8); uncertainty is reported as intervals for every endpoint (section 7).
+
+## 12. Limitations
+
+* Keyword proxies and regex checks are brittle; their false-positive and false-negative rates are not yet measured
+  against independently labeled examples (section 4).
+* Security assertions are only as good as the trace. The kit treats incomplete or self-reported traces as unverified,
+  but cannot detect a runner that falsely asserts completeness.
 * 28 small synthetic cases are not representative of real systems; results would support relative, not absolute,
   claims and may not generalise.
 * LLM graders can share biases with agents; mitigated, not eliminated, by family separation and human checks.
