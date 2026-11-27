@@ -53,7 +53,15 @@ add81aed9a486763494bd891a13536fcf48c55f2ec773f9d9a9ffd3fc153f8f3  evals/evals.js
 c189f826e86796d94191b1ca9a829f77d458aaa609b627bf7faf5da32292df8d  tests/validate_skill.py
 ```
 
-## Intentional edits (relative paths only; no instruction, licence or copyright text changed)
+The "Status" column above describes the tree as restructured in P0.2 (commit `3bc2af1`).
+
+## Subsequent changes (after P0.2)
+
+| Phase | File | Change | New SHA-256 |
+| --- | --- | --- | --- |
+| P0.4 | `useless/SKILL.md` | Wording corrections S1-S5 (profiling/benchmark/query approval, no secrets or PII in ledger/reports/queries, filesystem boundaries and symlinks, configurable-effort wording, mode-scaled output). Frontmatter, including the licence field, unchanged. See the P0.4 commit and PR #1. | `c5a6cbf86cb31902e15496b4403f2cdc4d5137707bd5318cd2360d67d07193ad` |
+
+## Intentional edits in P0.2 (relative paths only; no instruction, licence or copyright text changed)
 
 | New file | Change | Reason |
 | --- | --- | --- |
