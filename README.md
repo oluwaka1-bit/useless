@@ -6,6 +6,8 @@ Evidence-driven system auditing and optimization agent skill.
 audit skill for code, infrastructure, data/AI pipelines, CI/CD, automation and technical workflows. It helps
 decide whether changes are worth making, using evidence and research rather than fashionable recommendations.
 
+*Find what's unnecessary. Prove what matters. Optimize what remains.*
+
 > **Status: 1.0.0-rc.1, research preview.** Not runtime-tested, not a security sandbox. This repository is
 > private and unpublished. Licensing and ownership are unchanged from the release candidate and pending
 > owner review (see [`docs/README-rc1.md`](docs/README-rc1.md)).
@@ -15,7 +17,7 @@ decide whether changes are worth making, using evidence and research rather than
 | Path | Purpose | Ships to users? |
 | --- | --- | --- |
 | [`useless/`](useless/) | **The skill.** `SKILL.md`, `references/`, `agents/openai.yaml`, `LICENSE`. Copy this folder under a supported skills directory. | Yes |
-| [`docs/`](docs/) | Original rc.1 README (install and usage guide) and the release checklist. | No |
+| [`docs/`](docs/) | [Architecture baseline (ADR-0001)](docs/ARCHITECTURE.md): approved decisions, roadmap and blockers; original rc.1 README (install and usage guide) and release checklist. | No |
 | [`evals/`](evals/) | Evaluation framework: original 12 specs (`evals.json`), 28 cases with ground truth, fixtures, placebo, proposed thresholds and `evalkit.py`. **No agent benchmark has been run.** See [`evals/README.md`](evals/README.md). | No |
 | [`tests/`](tests/) | `validate_skill.py` (local structural check, requires PyYAML; not official validation) and `test_evalkit.py` (framework self-tests on synthetic data). | No |
 | [`archive/`](archive/) | The original `useless-v1.0.0-rc.1.zip`, its checksum and a file-by-file provenance map. | No |
