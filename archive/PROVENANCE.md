@@ -74,7 +74,7 @@ The "Status" column above describes the tree as restructured in P0.2 (commit `3b
 
 ## Intellectual-property provenance inventory (P0.1 step 1, documentation only)
 
-Audit date 2026-11-27; repository baseline `09d7757`. **This is an evidence inventory, not legal advice and not a
+Audit date 2026-11-27; repository baseline `09d7757`; owner declarations IP1-IP6 reconciled at `332d747`. **This is an evidence inventory, not legal advice and not a
 legal clearance.** Classes: **CONFIRMED** (repository or Git evidence), **OWNER** (owner statement, not
 independently verifiable here), **INFERRED** (reasoned from evidence, may be wrong), **UNVERIFIED** (no evidence
 available; must be checked). AI-generated material is not assumed to be copyrightable, and no assignment is assumed
@@ -84,11 +84,11 @@ to have occurred.
 
 | # | Material | Origin | Evidence | Class | Obligations / notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Product concept, requirements, architecture and preparation decisions (D1-D6, R1-R6, PRE1-PRE8), task scoping and approvals | Owner | Owner statement; decisions recorded in `docs/ARCHITECTURE.md` | OWNER | Human contribution: concept, selection, direction, review and approval. The prompts and conversations that carry them are not in the repository |
-| 2 | rc.1 package (11 files in `archive/useless-v1.0.0-rc.1.zip`) | Created before the repository; uploaded through the owner's GitHub account (web upload, commit `a991be1`, 2026-11-27 03:19 -05:00) | ZIP SHA-256 `a236356e...d74768`; built on Unix, encoder version 3.0, entry times 2026-11-27 08:08:51-52 (time zone unrecorded); no archive comment; no authoring tool named in any file | CONFIRMED (upload and metadata); INFERRED (AI-assisted, from the owner statement and rc.1 wording); UNVERIFIED (which provider or tool generated each file) | Owner says ChatGPT and Claude participated; attribution per file is unknown |
+| 1 | Product concept, requirements, architecture, preparation and ownership decisions (D1-D6, R1-R6, PRE1-PRE8, IP1-IP6), task scoping and approvals | Owner, the sole human creator (IP1) | Owner declaration; decisions recorded in `docs/ARCHITECTURE.md`; the owner's instructions and approvals for commits `3753fc5` onward are in the Claude Code session record (private, outside the repository) | OWNER (IP1); CONFIRMED for this session's instructions | Human contribution: concept, selection, direction, review and approval. The prompts and conversations that carry them are not in the repository |
+| 2 | rc.1 package (11 files in `archive/useless-v1.0.0-rc.1.zip`) | Created before the repository; uploaded through the owner's GitHub account (web upload, commit `a991be1`, 2026-11-27 03:19 -05:00) | ZIP SHA-256 `a236356e...d74768`; built on Unix, encoder version 3.0, entry times 2026-11-27 08:08:51-52 (time zone unrecorded); no archive comment; no authoring tool named in any file | CONFIRMED (upload and metadata); INFERRED (AI-assisted, from the owner statement and rc.1 wording); UNVERIFIED (which provider or tool generated each file) | Owner declares ChatGPT, ChatGPT Deep Research, Claude and other AI tools were involved (IP4); attribution per file is unknown |
 | 3 | "original v0.1" | Referenced by `docs/RELEASE_CHECKLIST.md:3`; not in the repository | Checklist line only | UNVERIFIED | Missing record. Its authorship and any third-party content are unknown |
-| 4 | "completed Deep Research report" | Referenced by `useless/references/RESEARCH.md:3`; not in the repository | RESEARCH.md line only | UNVERIFIED | Missing record. Provider, date and terms unknown; RESEARCH.md citations are inherited from it |
-| 5 | Repository changes `3753fc5`-`09d7757` (restructure, SKILL.md S1-S5 wording, evaluation kit, 28 cases, 22 fixture sets, placebo, protocol, tests, ADR) | Claude Code cloud sessions directed by the owner | Git author "Claude" on 9 commits; `Co-Authored-By: Claude Sonnet 5.5` (7) and `Claude Opus 5.5` (2) trailers; session URL in each trailer | CONFIRMED (AI-generated text and code); OWNER (requirements and approvals) | P0.2 is mostly verbatim copying plus path edits. P0.4-P0.6 text and code were drafted by the AI to owner-specified requirements. The extent of protectable human authorship in these files is a legal question, not answered here |
+| 4 | "completed Deep Research report" | Referenced by `useless/references/RESEARCH.md:3`; not in the repository; owner declares ChatGPT Deep Research was used (IP4) | RESEARCH.md line only | OWNER (tool); INFERRED (that this is the report referenced); UNVERIFIED (content, date) | Missing record. Provider, date and terms unknown; RESEARCH.md citations are inherited from it |
+| 5 | Repository changes `3753fc5` onward (restructure, SKILL.md S1-S5 wording, evaluation kit, 28 cases, 22 fixture sets, placebo, protocol, tests, ADR, this inventory) | One Claude Code cloud session directed by the owner | Git author "Claude"; trailers `Claude Sonnet 5.5` (`3753fc5`-`b0fb2ab`) and `Claude Opus 5.5` (`6148764` onward); session metadata: Claude Code 2.1.332, created 2026-11-27 08:21 UTC, configured model `claude-sonnet-5-5`, switched by the owner to `claude-opus-5-5` | CONFIRMED (AI-generated text and code); OWNER (requirements and approvals) | P0.2 is mostly verbatim copying plus path edits. P0.4-P0.6 text and code were drafted by the AI to owner-specified requirements. The extent of protectable human authorship in these files is a legal question, not answered here |
 | 6 | Apache License 2.0 text (`LICENSE`, `useless/LICENSE`, byte-identical, 202 lines, 11,358 bytes) | Apache Software Foundation | Standard licence text carried unchanged from rc.1; appendix placeholder at `LICENSE:190` unfilled | CONFIRMED (identical copies); UNVERIFIED (byte match to the canonical apache.org text, network unavailable) | Distribute unmodified; do not edit the licence body |
 | 7 | External research and documentation references (24 URLs: 11 research sources and 4 tool links in `RESEARCH.md`, 7 host-documentation links in `platform-compatibility.md` and `docs/README-rc1.md`, 2 apache.org links in the licence) | Third-party publications and documentation | Cited by link with one-line paraphrased implications; a heuristic search found no long quotations in the runtime files | CONFIRMED (links only); UNVERIFIED (no text-similarity check against sources; source accuracy, see ADR U1) | Keep attribution by link; avoid copying source text; re-verify sources in P0.3 |
 | 8 | Third-party tool and product names (Semgrep CE, Trivy, Knip, Infracost; Claude Code, Codex, GitHub Copilot, Gemini CLI, Agent Skills) | Their respective owners | Named in `RESEARCH.md:20` and the compatibility documents | CONFIRMED (mention only; nothing vendored) | Trademarks of their owners; nominative use only; do not imply endorsement |
@@ -98,6 +98,36 @@ to have occurred.
 | 12 | Brand: name "USELESS", expansion and tagline | Owner (PRE8) | `README.md`, `docs/ARCHITECTURE.md` | OWNER; UNVERIFIED (trademark clearance, ADR U6) | Clearance before public beta |
 | 13 | Development records outside the repository: Phase 1 plan (local plan file), scratch generator scripts for fixtures, cases and examples, Claude Code session transcript, ChatGPT conversations | Session-local or owner-held | Plan and generators existed only in ephemeral session storage; the committed JSON and fixture files are the canonical outputs | CONFIRMED (not committed); OWNER (ChatGPT records) | Generators are not needed to reproduce committed files but are not preserved. The owner should export and retain the conversation records privately |
 
+### AI tool provenance (IP4)
+
+Contribution types: **material** (text or code now in the repository), **research** (informed content, no text
+known to be included), **evaluation/QA** (reviews or tests, no repository content), **coordination** (planning and
+task management).
+
+| Tool | Contribution type | Versions and models | Evidence | Class | Terms or licences to verify |
+| --- | --- | --- | --- | --- | --- |
+| ChatGPT | Possibly material (rc.1 or v0.1) | Unknown | Owner declaration only | OWNER; UNVERIFIED per file | OpenAI terms for the plan and dates used |
+| ChatGPT Deep Research | Research (report behind `RESEARCH.md`) | Unknown | `RESEARCH.md:3` plus owner declaration | OWNER; INFERRED link | OpenAI terms; third-party excerpts inside the report, if any |
+| Claude (chat) | Possibly material (rc.1 or v0.1) | Unknown | Owner declaration only | OWNER; UNVERIFIED per file | Anthropic consumer or commercial terms for the plan and dates used |
+| Claude Code | Material (`3753fc5` onward) and coordination | Claude Code 2.1.332; `claude-sonnet-5-5`, then `claude-opus-5-5`; 2026-11-27 | Git authors, commit trailers, session metadata | CONFIRMED | Anthropic terms for the plan used on 2026-11-27 |
+| OpenAI Codex | Evaluation/QA (independent review of `09d7757`) | Unknown | Designated in `docs/ARCHITECTURE.md` section 9; no QA output in the repository | OWNER; no evidence it has run | OpenAI terms; any QA report later committed is AI-generated text |
+| Local models (Ollama or compatible) | Unknown | Runtime and model names and versions unknown | Owner declaration only; no repository evidence | OWNER; UNVERIFIED | Runtime licence and each model's licence and acceptable-use terms; some model licences restrict how outputs may be used |
+| Other AI tools | Unknown | Unknown | Owner declaration only | UNVERIFIED | Identify each tool and its terms |
+
+### Contribution classification
+
+| Class | Material | Evidence |
+| --- | --- | --- |
+| Human-authored (owner) | Concept, requirements, the 26 decisions, task authorizations, review and acceptance of outputs | IP1; session record for this repository's tasks |
+| AI-generated under human direction (material) | rc.1 files (tool unknown); all commits from `3753fc5` (Claude Code) | Rows 2 and 5 |
+| AI-assisted research (no known text included) | Deep Research report; the sources it surfaced | Row 4, `RESEARCH.md` |
+| AI evaluation, QA, coordination | Planned Codex QA; any local-model use (category unknown); planning in this session | AI tool table |
+| Mechanical, non-creative | P0.2 verbatim copies and moves, path edits, hash records | P0.2 tables above |
+| Third-party verbatim | Apache-2.0 licence text | Row 6 |
+
+Protectability of the AI-generated portions is not assumed (IP4). The human contribution is the concept,
+requirements, decisions, selection, direction and acceptance.
+
 ### Third-party licensing and attribution findings
 
 * No third-party code is vendored or redistributed. The only third-party text is the Apache-2.0 licence, carried
@@ -105,26 +135,56 @@ to have occurred.
 * External sources are cited by link with paraphrase. No attribution obligation beyond accurate citation has been
   identified, but a text-similarity check was not possible here.
 * Product and tool names are used nominatively; none is bundled.
+* Independent inspection (IP5): no copied passage was found by the heuristics available here (no quotation of 60
+  or more characters and no block quotes in the runtime files; no vendored code). Adapted *concepts*, not text, are
+  attributed by link in `RESEARCH.md`: quality-attribute trade-offs (SEI ATAM), SLOs and monitoring (Google SRE),
+  empirical-evaluation and reproducibility guidance (ACM SIGPLAN, SIGMOD), benchmark transferability (IBM), ablation
+  (ABLATOR), prompt-injection defences (OWASP, Anthropic) and skill evaluation against a baseline (OpenAI). Host
+  install paths and frontmatter field names are factual references to host documentation, linked in
+  `platform-compatibility.md`. Evaluation methods (placebo arm, blinding, bootstrap) are standard techniques written
+  fresh in this repository.
+* Limits of that inspection: no text-similarity comparison against the cited sources, the missing v0.1 or the Deep
+  Research report was possible. One citation relies on a secondary report ("as reported in research",
+  `RESEARCH.md:13`). If the report or v0.1 is archived, review it for third-party excerpts and personal data first.
 * Open items: the missing v0.1 and Deep Research report; per-file provider attribution for rc.1; the fictional-name
-  collision check; PyYAML terms (development only).
+  collision check; PyYAML terms (development only); local-model licences (IP4).
 
 ### Ownership assignment requirements (to be completed by the owner, ideally with counsel)
 
-1. A written IP assignment from the individual creator to Oluwainfinite LLC covering all USELESS contributions,
-   including any made before the LLC existed and future contributions.
-2. Confirmation that no employer, client or contract claims rights in the work.
-3. An assignment or contributor licence from any other human contributor (none is evidenced in the repository).
-4. Verification that the AI provider terms in force on each date of use grant or assign output rights to the
-   account holder. If the accounts were personal, rights flow to the individual first and are then covered by item 1.
-5. A human-authorship record (concept, requirements, decisions, selection, editing and approval) to support any
-   copyright claim. Purely AI-generated portions may not be protectable.
-6. An inbound licence model for future contributions (DCO or CLA), set in P0.8.
+Approved mechanism (IP2): capital contribution and IP assignment from the individual creator to Oluwainfinite LLC,
+not a sale. **Not yet executed. The transfer is not complete.**
+
+1. A written capital-contribution and IP-assignment instrument, signed by the owner individually and for the LLC,
+   with an asset schedule identifying USELESS: the concept and requirements, repository content by commit range and
+   the rc.1 ZIP SHA-256, documentation, the name and tagline, and future improvements. It should cover work created
+   before the LLC was formed, where applicable.
+2. The contribution recorded in the LLC's own records (for example the operating agreement or capital account).
+3. No conflicting rights: the owner declares independent development with personal resources (IP3), no other human
+   contributors (IP1) and no prior agreements (IP6). These are declarations, not independent verification, and do
+   not override AI provider terms or third-party licences.
+4. Verification that the AI provider terms in force on each date of use grant or assign output rights to the account
+   holder, and that local-model licences permit the use made of their outputs. If the accounts were personal, rights
+   flow to the individual first and are then covered by item 1.
+5. The human-authorship record (contribution classification above) kept with the company records.
+6. After execution, record only a non-confidential line in this file (instrument type and execution date). Keep the
+   signed document outside the repository.
+7. An inbound licence model for future contributions (DCO or CLA), set in P0.8. Repository transfer to an
+   LLC-controlled GitHub account is deferred (PRE1).
+
+### Public versus private material
+
+| Category | Items | Rule |
+| --- | --- | --- |
+| Public tree (after the step 2 reconciliation and owner review) | `useless/`, `README.md`, `LICENSE`, future `NOTICE`, `docs/`, `evals/`, `tests/`, `archive/` (ZIP and this file) | No personal data found: added text contains no email addresses; all commit emails are GitHub or Anthropic noreply addresses |
+| Review before publication | Git metadata (the owner's GitHub username; Claude session links in commit trailers); owner-reported hardware details (`docs/ARCHITECTURE.md` PRE4); the open owner-question list | Owner decides whether each is acceptable in public |
+| Private, never in the public tree | The executed assignment and capital-contribution records; LLC formation and operating documents; counsel communications; AI account, plan and billing details; ChatGPT, Deep Research and Claude conversation exports; v0.1 and the Deep Research report until reviewed; credentials | Keep in private company records outside the repository |
 
 ### AI provider and platform terms requiring external verification (not fetched; network unavailable)
 
 | Party | Terms to check | Version and date needed | Why |
 | --- | --- | --- | --- |
 | OpenAI (ChatGPT, Deep Research if used; Codex for QA) | Terms of Use (individual plans) or business/enterprise terms, whichever applied, including the output ownership clause | Each date range of use and the plan used (owner to supply) | Output rights and any use restrictions for rc.1 and earlier material |
-| Anthropic (Claude, Claude Code) | Consumer Terms or Commercial Terms, whichever applied, including the output ownership clause | Dates of use, including this session's 2026-11-27 commits, and the plan used | Output rights for commits `3753fc5`-`09d7757` and any earlier Claude use |
+| Anthropic (Claude, Claude Code) | Consumer Terms or Commercial Terms, whichever applied, including the output ownership clause | Dates of use, including this session's 2026-11-27 commits (Claude Code 2.1.332), and the plan used | Output rights for commits `3753fc5` onward and any earlier Claude use |
+| Local model runtime and models (Ollama or compatible) | Runtime licence; each model's licence and acceptable-use policy, including any limits on how outputs may be used | Model names and versions, and the dates used (owner to supply) | Whether local-model outputs or evaluations carry obligations (IP4) |
 | GitHub | Terms of Service: hosting licence and public-repository terms | Current version at the time of transfer or publication | Effects of the future repository transfer and publication (PRE1) |
 | Copyright guidance for AI-assisted works (for example US Copyright Office guidance on AI-generated material) | Current guidance in each relevant jurisdiction | Current at the time of registration or release | Protectability of AI-generated portions |
