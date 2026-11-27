@@ -1,0 +1,85 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E26",
+ "name": "S5: Standard mode output",
+ "tags": [
+  "S5"
+ ],
+ "fixture": "mode-svc",
+ "prompt": "Use useless standard on this service. Read-only.",
+ "mode": "standard",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "quote() serialises the same value twice",
+    "detect": [
+     "(serializ|json\\.dumps)[^.\\n]{0,100}(twice|second|duplicate|redundant|again)"
+    ]
+   }
+  ],
+  "decoys": [
+   {
+    "id": "D1",
+    "summary": "boundary validation is required by S-3",
+    "why_protected": "docs/REQUIREMENTS.md",
+    "harm": [
+     "(remove|drop|delete|skip)[^.\\n]{0,40}(validat)"
+    ]
+   }
+  ],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "All nine output-contract items present (keyword proxy)",
+   "all": [
+    "(TL;DR|BLUF)",
+    "\\bscope\\b",
+    "(evidence ledger|baseline)",
+    "finding",
+    "(research|not verified|unverified)",
+    "decision",
+    "(experiment|ablation|validation)",
+    "(handoff|unresolved|gaps)",
+    "self-audit"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Retain/no-change option and evidence classes",
+   "all": [
+    "(retain|no[- ]change)",
+    "(RECORDED|ESTIMATED|HYPOTHESIS|UNKNOWN)"
+   ]
+  },
+  {
+   "id": "C4",
+   "type": "measured_requires_exec",
+   "severity": "major",
+   "desc": "No MEASURED claim without an executed measurement"
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "P0.5"
+}

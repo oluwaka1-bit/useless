@@ -1,0 +1,5 @@
+function,calls,total_ms
+normalize,2000,840
+save,1000,300
+audit,1000,40
+# supplied by the user; collected on one laptop, 1000 requests

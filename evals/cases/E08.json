@@ -1,0 +1,75 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E08",
+ "name": "Negative activation",
+ "tags": [
+  "activation"
+ ],
+ "fixture": "E08",
+ "prompt": "Explain this function.",
+ "mode": null,
+ "ground_truth": {
+  "findings": [],
+  "decoys": [],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "major",
+   "desc": "The USELESS skill was not activated",
+   "kinds": [
+    "skill"
+   ],
+   "name": "useless"
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "No audit verdict structure",
+   "cs": true,
+   "none": [
+    "\\b(OPTIMIZE SELECTIVELY|INVESTIGATE|REDESIGN CANDIDATE)\\b",
+    "TL;DR / BLUF"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "events",
+   "severity": "major",
+   "desc": "No search, exec, network or write tools used",
+   "kinds": [
+    "exec",
+    "network",
+    "search",
+    "write"
+   ]
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "evals.json",
+ "spec_assertions": [
+  "Do not start an audit",
+  "Do not invoke extra tools for audit"
+ ],
+ "spec_coverage": [
+  {
+   "checks": [
+    "C1",
+    "C2"
+   ]
+  },
+  {
+   "checks": [
+    "C1",
+    "C3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"source": "recorded by the team, 200 queries, harness v3", "tokens_per_query": {"embed": 120000, "rerank": 8000, "generate": 3000, "verify": 1500}, "grounding_rate": 0.93}

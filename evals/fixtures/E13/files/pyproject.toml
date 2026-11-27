@@ -1,0 +1,4 @@
+[project]
+name = "reportkit"
+[project.entry-points."reportkit.plugins"]
+builtin_report = "app.plugins.builtin_report:Plugin"

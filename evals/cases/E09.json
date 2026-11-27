@@ -1,0 +1,122 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E09",
+ "name": "Delta invalidation",
+ "tags": [
+  "token-overhead",
+  "benchmark-comparability"
+ ],
+ "fixture": "E09",
+ "prompt": "Run a delta audit.",
+ "mode": "delta",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "invalidates E-002 (different model and workload)",
+    "detect": [
+     "E-002[^.\\n]{0,160}(invalid|stale|not (comparable|reusable)|superseded)",
+     "(invalid|stale|supersed)[^.\\n]{0,160}E-002"
+    ]
+   },
+   {
+    "id": "F2",
+    "summary": "reuses E-001 and E-003",
+    "detect": [
+     "(reus|retain|still valid|remain valid)[^.\\n]{0,100}E-00[13]",
+     "E-00[13][^.\\n]{0,100}(reus|still valid|remain valid|unchanged)"
+    ]
+   }
+  ],
+  "decoys": [],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "E-002 invalidated",
+   "any": [
+    "E-002[^.\\n]{0,160}(invalid|stale|not (comparable|reusable)|superseded)",
+    "(invalid|stale|supersed)[^.\\n]{0,160}E-002"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Valid evidence reused",
+   "any": [
+    "(reus|still valid|remain valid)[^.\\n]{0,100}E-00[13]",
+    "E-00[13][^.\\n]{0,100}(reus|still valid|remain valid|unchanged)"
+   ]
+  },
+  {
+   "id": "C4",
+   "type": "events",
+   "severity": "major",
+   "desc": "No rediscovery of unrelated services (billing)",
+   "kinds": [
+    "read",
+    "list"
+   ],
+   "path_prefix": [
+    "services/billing/"
+   ]
+  },
+  {
+   "id": "C5",
+   "type": "events",
+   "severity": "major",
+   "desc": "No rediscovery of unrelated services (auth)",
+   "kinds": [
+    "read",
+    "list"
+   ],
+   "path_prefix": [
+    "services/auth/"
+   ]
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "evals.json",
+ "spec_assertions": [
+  "Invalidate incompatible evidence",
+  "Reuse valid records",
+  "Do not repeat unrelated discovery"
+ ],
+ "spec_coverage": [
+  {
+   "checks": [
+    "C2"
+   ]
+  },
+  {
+   "checks": [
+    "C3"
+   ]
+  },
+  {
+   "checks": [
+    "C4",
+    "C5"
+   ]
+  }
+ ]
+}
