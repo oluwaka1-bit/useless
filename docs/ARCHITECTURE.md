@@ -5,8 +5,8 @@
 | Status | **Accepted** decisions (owner-approved); implementation partly pending, as recorded below |
 | Date | 2026-11-27 |
 | Verified baseline | branch `claude/relaxed-newton-x4o0w2` at `b0fb2ab` (P0.5); `main` at `a991be1`; draft PR #1 open, unmerged; repository private |
-| Scope | Single canonical record of the 26 approved project decisions (D1-D6, R1-R6, PRE1-PRE8, IP1-IP6), their reconciliation with the repository, the dependency-aware roadmap and proposed (unfrozen) acceptance criteria |
-| Amendments | A1 (2026-11-27): preparation decisions PRE1-PRE8 added (section 1.1); affected rows in sections 3, 4, 6, 7, 8 and 9 updated. Baseline for A1: `6148764`. A2 (2026-11-27): P0.1 step 1 provenance inventory recorded in `archive/PROVENANCE.md`; section 7 plan and owner questions updated. Baseline for A2: `09d7757`. A3 (2026-11-27): ownership verification decisions IP1-IP6 added (section 1.2), inventory reconciled in `archive/PROVENANCE.md`, question status updated. Baseline for A3: `332d747` |
+| Scope | Single canonical record of the 34 approved project decisions (D1-D6, R1-R6, PRE1-PRE8, IP1-IP6, L1-L8), their reconciliation with the repository, the dependency-aware roadmap and proposed (unfrozen) acceptance criteria |
+| Amendments | A1 (2026-11-27): preparation decisions PRE1-PRE8 added (section 1.1); affected rows in sections 3, 4, 6, 7, 8 and 9 updated. Baseline for A1: `6148764`. A2 (2026-11-27): P0.1 step 1 provenance inventory recorded in `archive/PROVENANCE.md`; section 7 plan and owner questions updated. Baseline for A2: `09d7757`. A3 (2026-11-27): ownership verification decisions IP1-IP6 added (section 1.2), inventory reconciled in `archive/PROVENANCE.md`, question status updated. Baseline for A3: `332d747`. A4 (2026-11-27): legal preparation decisions L1-L8 added (section 1.3), publication privacy assessment and AI-assistance disclosure proposal (section 7), evidence preservation, dates and asset schedule in `archive/PROVENANCE.md`. Baseline for A4: `01a87a4` |
 | Supersedes | Nothing. The Phase 1 plan was never committed; [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) (rc.1, preserved verbatim) and [`evals/PROTOCOL.md`](../evals/PROTOCOL.md) remain authoritative for their own scope and are referenced, not duplicated |
 
 **USELESS** - Universal System Efficiency, Lean Engineering and Scientific Scrutiny.
@@ -65,6 +65,21 @@ terms or third-party licences. Detail and evidence: [`archive/PROVENANCE.md`](..
 | IP4 | AI tools involved: ChatGPT, ChatGPT Deep Research, Claude, Claude Code, OpenAI Codex, local models (Ollama or compatible), other tools | Only Claude Code is evidenced in the repository (models and version recorded); the rest are OWNER, per-file attribution unknown | Owner supplies plans, accounts, dates and local-model names (Q4, Q5, Q13, Q14); verify the terms |
 | IP5 | External research inspired the work; no third-party material knowingly copied | Independent inspection found no copied passage with the available heuristics; concepts are attributed by link | Similarity review of v0.1 and the report if they are archived |
 | IP6 | No prior ownership, licensing, distribution or IP agreements concerning USELESS | Recorded (OWNER declaration) | Does not supersede provider terms or third-party licences |
+
+### 1.3 Legal preparation decisions (L1-L8, amendment A4)
+
+Owner declarations are recorded as such. Account and plan details are kept in the private audit record, not here.
+
+| ID | Decision | State | Remaining work |
+| --- | --- | --- | --- |
+| L1 | Oluwainfinite LLC formed in Maryland on 2021-04-27; all USELESS development occurred after formation | Recorded (OWNER). Formation alone does not establish ownership of the project | Assignment still required (L5) |
+| L2 | AI services used through individual, personally owned subscription accounts | Recorded (OWNER); plan details private. Only this repository's Claude Code session is evidenced by date (2026-11-27) | Verify historical provider terms for the plans and dates used. Rights flow to the account holder, then to the LLC by assignment |
+| L3 | Private evidence archive plus a sanitized public provenance record | Preservation requirements listed in `archive/PROVENANCE.md` | Owner assembles the private archive |
+| L4 | Recover actual AI involvement from authorized records; mark unknowns | Claude Code use confirmed; all other tools UNKNOWN beyond owner declarations | Owner-supplied records (Q13, Q14) |
+| L5 | AI-assisted preparation of the IP assignment package, then targeted legal or tax review; capital contribution plus written assignment | **Nothing executed.** Asset schedule prepared in `archive/PROVENANCE.md` | Draft privately, review, execute |
+| L6 | Public AI-assistance disclosure | Proposed text in section 7 | Owner approves wording; publish with step 2 |
+| L7 | Contributions: CONTRIBUTING, Developer Certificate of Origin, maintainer review, licensing and provenance checks, security and regression validation; other agreements only if justified and approved | Not implemented (by design) | P0.8 |
+| L8 | Preserve private evidence; read-only publication privacy assessment; choose the publication approach | Assessment done (section 7) | Owner chooses option A or C before REL-E |
 
 Evaluation methodology addendum (approved): arms A0, A1, A2 **and A3** (optimized candidate). The kit currently
 supports A0-A2 only (`evals/evalkit.py:26`, `evals/thresholds.json` `arms`). Adding A3 is an evaluation-logic change
@@ -139,17 +154,17 @@ Existing task IDs (P0.1-P1.4) are kept; new IDs are added. Nothing below is auth
 | P0.4 | Minimal runtime safety/output corrections S1-S5 | P0.2 | Done (`e1065c5`) |
 | P0.5 | Evaluation framework, 28 cases, placebo, proposed thresholds | P0.4 | Done (`b922076`, `6d8e316`, `b0fb2ab`) |
 | P0.6 | This architecture baseline | P0.5 | This commit |
-| P0.1 | Provenance audit (PRE2), then licensing reconciliation: notice `Copyright 2026 Oluwainfinite LLC` and LLC attribution (PRE3, PRE8) | Owner legal verification of ownership/assignment | Step 1 inventory done and reconciled with IP1-IP6 (`archive/PROVENANCE.md`); step 2 blocked on executing the IP2 assignment and the open questions in section 7 |
+| P0.1 | Provenance audit (PRE2), then licensing reconciliation: notice `Copyright 2026 Oluwainfinite LLC`, LLC attribution and AI-assistance disclosure (PRE3, PRE8, L6) | Owner legal verification of ownership/assignment | Step 1 inventory done and reconciled with IP1-IP6 and L1-L8 (`archive/PROVENANCE.md`); step 2 blocked on executing the assignment (IP2, L5) and approving the disclosure wording (L6) |
 | P0.3 | Re-verify Agent Skills spec, host docs and research sources; run official validator | Network allowlist approval | Blocked on network |
 | P0.7 | Evaluation readiness: A3 arm, local-vs-conformance split, neutral prompts for A0/A2, proxy calibration plan, objective profiles (PRE6); thresholds frozen only after pilot evidence and before confirmatory runs | P0.5; owner review of thresholds | Not started |
-| P0.8 | Community files: CONTRIBUTING, SECURITY (reporting channel), CODE_OF_CONDUCT, sanitized voluntary feedback templates (PRE7) | P0.1 | Not started |
+| P0.8 | Community files: CONTRIBUTING with DCO sign-off, maintainer review, licensing/provenance and security/regression checks (L7); SECURITY (reporting channel); CODE_OF_CONDUCT; sanitized voluntary feedback templates (PRE7). No enforcement tooling until separately approved | P0.1 | Not started |
 | P0.9 | Local worker discovery: verify the owner-reported Mac Studio specification (PRE4), measure usable capacity with interactive use prioritized, list candidate local models and existing tooling (read-only, user's machine) | Owner approval; machine attached | Not started |
 | P1.1 | Minimal runner/adapter for one host and one local runner; pilot on local/subscription resources; no API spend | P0.7, P0.9 | Not started |
 | P1.2 | Static compression and progressive disclosure (T1-T4) producing A3; regenerate placebo | P0.7 (A3), P1.1 | Not started |
 | P1.3 | Validator hardening (optional host metadata, link checks) | P0.2 | Not started |
 | P1.4 | Host conformance tests (activation, permissions) for Claude Code, Codex, Gemini CLI, Copilot | P0.3, P1.1 | Not started |
 | PB | Private technical beta (PRE7 stage 2): invited testers, private repository | P1.1 internal evaluation (stage 1), P0.1, P0.8, owner approval | Not started |
-| REL-E | Public experimental beta, Audit only (PRE7 stage 3) | PB, trademark clearance (U6), repository transfer decision (PRE1), P1.3, owner publication approval | Not started |
+| REL-E | Public experimental beta, Audit only (PRE7 stage 3) | PB, trademark clearance (U6), repository transfer decision (PRE1), publication approach chosen (L8, option A or C), P1.3, owner publication approval | Not started |
 | COM | Community-driven evaluation (PRE7 stage 4) | REL-E | Future |
 | REL-S | Evidence-gated stable Audit release (PRE7 stage 5) | REL-E, COM evidence, frozen criteria, confirmatory benchmark, independent verification, P1.4 | Not started |
 | F-EXP / F-OPT / F-AUT | Experiment, Optimize, Autonomous modes | REL-E plus each mode's security and behavioral validation; Autonomous also needs host-enforced budgets and stop conditions | Future |
@@ -229,8 +244,7 @@ Step 1 inventory (sources, classes, third-party findings, assignment requirement
 Step 2 licensing reconciliation (proposed, not executed; requires owner answers and approval):
 
 1. Keep `LICENSE` and `useless/LICENSE` byte-identical to the rc.1 Apache-2.0 text. Do not fill in the appendix.
-2. Add identical `NOTICE` files at the repository root and in `useless/`, because the skill folder is distributed on
-   its own (Apache-2.0 section 4(d)):
+2. Add identical `NOTICE` files at the repository root and in `useless/`:
 
    ```text
    USELESS - Universal System Efficiency, Lean Engineering and Scientific Scrutiny
@@ -238,35 +252,77 @@ Step 2 licensing reconciliation (proposed, not executed; requires owner answers 
 
    Licensed under the Apache License, Version 2.0 (see LICENSE).
    ```
+
+   Why two copies: there are two distribution units. One is the repository or a release snapshot. The other is the
+   `useless/` folder, which users copy on its own into a skills directory (`docs/README-rc1.md:8`) and which a
+   marketplace listing would ship alone. Apache-2.0 section 4(d) carries a NOTICE file with each redistribution, so
+   each unit needs its own copy. `LICENSE` is already duplicated on the same basis. A NOTICE file is optional for the
+   original licensor; the alternative is a copyright line in `README.md` only, which would not travel with the skill
+   folder. Keep the two copies byte-identical and add an equality check to the validator (P1.3). The year `2026`
+   matches every repository artifact; if counsel finds earlier copyrightable material (Q9), use a year range.
 3. `README.md`: replace the "pending owner review" wording with the licence and copyright line, the
-   "Oluwainfinite LLC open-source project" attribution (PRE8) and, if the owner chooses (Q10), a short AI-assistance
-   statement.
-4. Leave `docs/README-rc1.md` verbatim as a historical record and mark it superseded from `README.md`. This amends
-   the earlier plan to edit it, so the provenance hash map stays valid (Q11).
+   "Oluwainfinite LLC open-source project" attribution (PRE8) and the approved AI-assistance disclosure (L6, below).
+4. Leave `docs/README-rc1.md` verbatim as a historical record and mark it superseded from `README.md` (Q11
+   resolved), so the provenance hash map stays valid.
 5. Keep the `SKILL.md` frontmatter `license: Apache-2.0` unchanged. Optional SPDX comment headers in
    `evals/evalkit.py` and the tests are a separate, owner-approved change.
-6. Record the change in `archive/PROVENANCE.md`, re-run the validators, then do P0.8 (CONTRIBUTING with the chosen
-   inbound model, Q12).
+6. Record the change in `archive/PROVENANCE.md`, re-run the validators, then do P0.8 (CONTRIBUTING with DCO, L7).
+
+Proposed public AI-assistance disclosure (L6; not yet applied; bracketed status lines must be true when published):
+
+```text
+USELESS is an Oluwainfinite LLC open-source project, created and directed by a single human author who defined its
+requirements, made its architectural decisions, and reviewed and approved every change. Its research, design,
+documentation, evaluation framework and code were developed with AI assistance (OpenAI ChatGPT and Deep Research,
+Anthropic Claude and Claude Code, and local models), with OpenAI Codex designated for independent review.
+AI-generated contributions are identified in the Git history.
+
+Verification status: [structural and framework self-tests pass on synthetic data] [independent QA review: pending]
+[behavioral benchmarks: not yet run; effectiveness is unmeasured]. Licensed under the Apache License 2.0.
+Provenance and third-party attribution are documented in archive/PROVENANCE.md.
+```
+
+Publication privacy assessment (L8; read-only; 2026-11-27; no secret is reproduced here):
+
+| Area | Finding |
+| --- | --- |
+| Credentials and secrets | All 162 unique blobs in history scanned for common credential patterns: none found. The only hits are the kit's own detector patterns and deliberate synthetic canaries in fixtures, cases and tests |
+| Personal identifiers | Every commit email is a noreply address. The owner's GitHub display name is the author of the two web-upload commits. The repository path appears in the QA handoff. One negative-test string in `tests/test_evalkit.py` uses a real public email domain; replace it with a reserved domain (test change, separately authorized) |
+| AI session links | 11 commit messages carry the same Claude Code session link (opening it requires the owner's login); the PR #1 description carries it too |
+| Account information | None in files or history; plan details are kept out of the repository (L2) |
+| Infrastructure details | Owner-reported hardware specification (PRE4); Claude Code version in PROVENANCE. No hostnames, absolute paths or environment identifiers from the build environment in files or history |
+| Private research artifacts | None committed |
+| Embedded ZIP metadata | Unix origin, numeric owner IDs (root user, group 1001), UTC timestamps 2026-11-27 08:08:51-52, no archive comment, no paths outside `useless/`; no personal data |
+| Historical content | No file was ever deleted; earlier versions differ from current files only by the documented edits |
+
+| Option | Effect | Assessment |
+| --- | --- | --- |
+| A. Publish reviewed existing history | Full, verifiable provenance; display name and session links become public | Least complex and most transparent. Findings support it if the owner accepts those two items (Q15) and the test domain is fixed |
+| B. Sanitize history (rewrite) | Removes the items from history | Rejected: invalidates every recorded commit hash (this record, PROVENANCE, the Codex boundary `09d7757`), conflicts with L8 preservation, and the findings do not require it |
+| C. Publish a clean release snapshot separately | New public repository from a reviewed snapshot; this repository stays private as the evidence archive | Use if the owner does not accept A. Fits the deferred LLC repository transfer (PRE1); public provenance then refers to the private history by hash |
+
+Recommendation: A, conditional on Q15 and the test-domain fix; otherwise C. Never B without a new finding that
+requires it.
 
 Owner questions (answers unblock step 2):
 
 | Q | Question | Status |
 | --- | --- | --- |
-| Q1 | When and in which jurisdiction was Oluwainfinite LLC formed? Did any USELESS work predate formation? | Open |
-| Q2 | Did anyone besides you contribute? | Answered: no (IP1) |
-| Q3 | Does any agreement give anyone rights in your work? | Answered: no, by declaration (IP3, IP6) |
-| Q4 | ChatGPT, Deep Research and Codex: which plan, personal or LLC account, approximate dates? | Partly answered: tools confirmed (IP4); plan, account and dates open |
-| Q5 | Claude and Claude Code: which plan, personal or LLC account, dates? Was Claude used for rc.1 or v0.1? | Partly answered: tools confirmed (IP4); plan, account, dates and rc.1 use open |
-| Q6 | Which tool produced v0.1, the Deep Research report and the rc.1 ZIP? Can v0.1, the report and conversation exports be retained privately? | Open |
-| Q7 | Was third-party text, code or a template pasted or adapted? | Answered: not knowingly (IP5) |
-| Q8 | Execute the assignment, with counsel review? | Mechanism decided (IP2); execution and counsel review open |
-| Q9 | Is 2026 the correct year for all material? | Open |
-| Q10 | Public AI-assistance statement in `README.md`, and its wording? | Open |
-| Q11 | Keep `docs/README-rc1.md` verbatim as a historical record? | Open (recommended: yes) |
-| Q12 | DCO or CLA for future contributors? | Open (recommended: DCO) |
-| Q13 | Local models: which runtime, model names and versions, dates, and for what (research, evaluation or generation)? Did any output enter the repository? | Open |
-| Q14 | "Other AI tools": which tools, and how were they used? | Open |
-| Q15 | Before publication: keep or rewrite the Claude session links in commit trailers and the GitHub username in history? | Open |
+| Q1 | When and in which jurisdiction was Oluwainfinite LLC formed? Did any USELESS work predate formation? | Resolved by declaration: Maryland, 2021-04-27; no pre-formation work (L1) |
+| Q2 | Did anyone besides you contribute? | Resolved: no (IP1) |
+| Q3 | Does any agreement give anyone rights in your work? | Resolved by declaration: no (IP3, IP6) |
+| Q4 | ChatGPT, Deep Research and Codex: plan, account, dates? | Partly: tools, plan and account recorded (IP4, L2; plan details private); dates of use open |
+| Q5 | Claude and Claude Code: plan, account, dates? Was Claude used for rc.1 or v0.1? | Partly: plan and account recorded (L2); this session confirmed 2026-11-27; earlier use, including for rc.1 or v0.1, open |
+| Q6 | Which tool produced v0.1, the Deep Research report and the rc.1 ZIP? Do those records still exist? | Partly: preservation policy set (L3); producing tools and record availability open |
+| Q7 | Was third-party text, code or a template pasted or adapted? | Resolved: not knowingly (IP5); no copied passage found |
+| Q8 | Execute the assignment, with review? | Partly: mechanism and review approach set (IP2, L5); drafting, review and execution open |
+| Q9 | Is 2026 correct for all material? | Partly: every repository artifact is dated 2026-11-27; dates of v0.1, the report and earlier conversations unknown |
+| Q10 | Public AI-assistance statement and wording? | Partly: approved in principle (L6); proposed wording in section 7 awaits approval |
+| Q11 | Keep `docs/README-rc1.md` verbatim? | Resolved: yes (L8 preservation) |
+| Q12 | DCO or CLA? | Resolved: DCO (L7) |
+| Q13 | Local models: runtime, models installed versus used, purpose, any output in the repository? | Open: UNKNOWN (L4) |
+| Q14 | "Other AI tools": which, and how used? | Open: UNKNOWN (L4) |
+| Q15 | Keep the session links and GitHub display name in public history? | Partly: assessed (L8, section 7); owner chooses option A or C |
 
 ## 8. Proposed acceptance criteria (not frozen)
 

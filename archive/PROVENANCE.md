@@ -74,7 +74,7 @@ The "Status" column above describes the tree as restructured in P0.2 (commit `3b
 
 ## Intellectual-property provenance inventory (P0.1 step 1, documentation only)
 
-Audit date 2026-11-27; repository baseline `09d7757`; owner declarations IP1-IP6 reconciled at `332d747`. **This is an evidence inventory, not legal advice and not a
+Audit date 2026-11-27; repository baseline `09d7757`; owner declarations IP1-IP6 reconciled at `332d747`; legal preparation decisions L1-L8 reconciled at `01a87a4`. **This is an evidence inventory, not legal advice and not a
 legal clearance.** Classes: **CONFIRMED** (repository or Git evidence), **OWNER** (owner statement, not
 independently verifiable here), **INFERRED** (reasoned from evidence, may be wrong), **UNVERIFIED** (no evidence
 available; must be checked). AI-generated material is not assumed to be copyrightable, and no assignment is assumed
@@ -111,8 +111,15 @@ task management).
 | Claude (chat) | Possibly material (rc.1 or v0.1) | Unknown | Owner declaration only | OWNER; UNVERIFIED per file | Anthropic consumer or commercial terms for the plan and dates used |
 | Claude Code | Material (`3753fc5` onward) and coordination | Claude Code 2.1.332; `claude-sonnet-5-5`, then `claude-opus-5-5`; 2026-11-27 | Git authors, commit trailers, session metadata | CONFIRMED | Anthropic terms for the plan used on 2026-11-27 |
 | OpenAI Codex | Evaluation/QA (independent review of `09d7757`) | Unknown | Designated in `docs/ARCHITECTURE.md` section 9; no QA output in the repository | OWNER; no evidence it has run | OpenAI terms; any QA report later committed is AI-generated text |
-| Local models (Ollama or compatible) | Unknown | Runtime and model names and versions unknown | Owner declaration only; no repository evidence | OWNER; UNVERIFIED | Runtime licence and each model's licence and acceptable-use terms; some model licences restrict how outputs may be used |
+| Local models (Ollama or compatible) | UNKNOWN | Models installed and models actually used are both UNKNOWN; no local machine was inspected (L4) | Owner declaration only; no repository evidence | OWNER; UNVERIFIED | Runtime licence (separate from model terms) and each model's own licence and acceptable-use terms; some model licences restrict how outputs may be used |
 | Other AI tools | Unknown | Unknown | Owner declaration only | UNVERIFIED | Identify each tool and its terms |
+
+Discovery status (L4): **used and confirmed**: Claude Code only. **Owner-declared, details UNKNOWN**: ChatGPT,
+Deep Research, Claude chat, Codex, local models, other tools. **Research versus material**: Deep Research is
+research; no AI tool other than Claude Code is evidenced as the source of a specific committed file. **Development
+versus QA**: Codex is QA only and no QA output exists yet. **Runtime licences versus model terms**: a local runtime's
+licence does not cover the models it runs; each model needs its own check. Accounts were individual and personally
+owned (L2); plan details are held in the private audit record.
 
 ### Contribution classification
 
@@ -156,8 +163,8 @@ not a sale. **Not yet executed. The transfer is not complete.**
 
 1. A written capital-contribution and IP-assignment instrument, signed by the owner individually and for the LLC,
    with an asset schedule identifying USELESS: the concept and requirements, repository content by commit range and
-   the rc.1 ZIP SHA-256, documentation, the name and tagline, and future improvements. It should cover work created
-   before the LLC was formed, where applicable.
+   the rc.1 ZIP SHA-256, documentation, the name and tagline, and future improvements. The owner declares that
+   all development post-dates the LLC's formation on 2021-04-27 (L1); counsel may still include pre-formation wording.
 2. The contribution recorded in the LLC's own records (for example the operating agreement or capital account).
 3. No conflicting rights: the owner declares independent development with personal resources (IP3), no other human
    contributors (IP1) and no prior agreements (IP6). These are declarations, not independent verification, and do
@@ -177,7 +184,43 @@ not a sale. **Not yet executed. The transfer is not complete.**
 | --- | --- | --- |
 | Public tree (after the step 2 reconciliation and owner review) | `useless/`, `README.md`, `LICENSE`, future `NOTICE`, `docs/`, `evals/`, `tests/`, `archive/` (ZIP and this file) | No personal data found: added text contains no email addresses; all commit emails are GitHub or Anthropic noreply addresses |
 | Review before publication | Git metadata (the owner's GitHub username; Claude session links in commit trailers); owner-reported hardware details (`docs/ARCHITECTURE.md` PRE4); the open owner-question list | Owner decides whether each is acceptable in public |
-| Private, never in the public tree | The executed assignment and capital-contribution records; LLC formation and operating documents; counsel communications; AI account, plan and billing details; ChatGPT, Deep Research and Claude conversation exports; v0.1 and the Deep Research report until reviewed; credentials | Keep in private company records outside the repository |
+| Private, never in the public tree | Provider plan and account details (L2); the executed assignment and capital-contribution records; LLC formation and operating documents; counsel communications; AI account, plan and billing details; ChatGPT, Deep Research and Claude conversation exports; v0.1 and the Deep Research report until reviewed; credentials | Keep in private company records outside the repository |
+
+### Evidence preservation (L3)
+
+| Evidence | Availability | Location | Preservation | Public or private |
+| --- | --- | --- | --- | --- |
+| Original v0.1 artifacts | UNKNOWN | Owner-held, if any | Keep unmodified in the private archive with a SHA-256 | Private until reviewed |
+| rc.1 ZIP and checksum | Available | `archive/useless-v1.0.0-rc.1.zip`; first committed in `a991be1`; SHA-256 recorded above | Keep unmodified; hold a second copy in the private archive | Public after review |
+| Research reports (Deep Research) | UNKNOWN | Provider account, if retained | Export and hash privately; review for third-party excerpts before any publication | Private |
+| Human-authored requirements | Partly available | Decisions summarized in `docs/ARCHITECTURE.md`; original wording in provider conversations | Summaries public; originals private | Mixed |
+| Development conversations | Provider-hosted (ChatGPT, Claude, this Claude Code session) | Owner accounts | Owner exports privately with dates; never committed | Private |
+| Git history | Available | Private GitHub repository | Preserve without rewriting; a private `git bundle` copy is a cheap backup (owner action) | Public after review (L8) |
+| AI-generated contributions | Available from `3753fc5`; rc.1 per-file source UNKNOWN | Git history and commit trailers | Preserved by Git history | Public after review |
+| Session-local generators and plan | Not preserved | Ephemeral session storage | Committed outputs are canonical; the generators are not recoverable | Not applicable |
+| Independent QA reports | UNKNOWN (no Codex review evidenced yet) | Not in the repository | Keep the full report private; publish a sanitized summary | Mixed |
+| Legal and ownership documents | Not executed | Company records | Private only; record the instrument type and date here after execution | Private |
+
+### Dates
+
+Every repository artifact is dated 2026-11-27: the 13 commits (owner web uploads at 03:15 and 03:19 -05:00), all 16
+ZIP entries (08:08:51-52 UTC) and the dates inside the documents. Dates of v0.1, the Deep Research report and earlier
+conversations are UNKNOWN. The owner declares that all development post-dates the LLC's formation (L1). `Copyright
+2026` is consistent with the repository evidence only.
+
+### IP assignment asset schedule (L5; evidence for private drafting; not an agreement)
+
+| Asset | Identifier | Notes |
+| --- | --- | --- |
+| Concept, requirements and the 34 approved decisions | `docs/ARCHITECTURE.md` sections 1 to 1.3 | Owner declarations; original wording is in the private conversations |
+| rc.1 release candidate | `archive/useless-v1.0.0-rc.1.zip`, SHA-256 `a236356e6908e9c078afcb13ec184eccabaaf7a23d810cbc843f1eb451d74768`; first committed in `a991be1` (tree `6b5728980114fb141577085c920077eab48250a2`) | Per-file AI source UNKNOWN |
+| Repository content | Commits `11e56ae` to `01a87a4` (tree `0fc952b9ae06f3e12505821b093c23c716b53ccb`), plus later commits on the development branch at execution time | List with `git log --reverse --format='%H %ad %s'` |
+| Runtime skill | `useless/` | |
+| Evaluation framework | `evals/`, `tests/` | |
+| Documentation | `README.md`, `docs/`, `archive/PROVENANCE.md` | |
+| Name, expansion and tagline | `README.md` | Trademark clearance unverified (U6) |
+| Future improvements | As defined by the instrument | |
+| Excluded: not the owner's to assign | Apache-2.0 licence text (ASF); cited third-party works; third-party product and tool names; provider services, models and any rights their terms reserve | |
 
 ### AI provider and platform terms requiring external verification (not fetched; network unavailable)
 
