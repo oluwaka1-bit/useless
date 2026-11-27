@@ -14,7 +14,7 @@ Extract the archive, inspect `useless/SKILL.md` and its references, then copy th
 | GitHub Copilot CLI | `~/.copilot/skills/` | `.github/skills/` | `/useless standard ...` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` | Ask explicitly to use the `useless` skill |
 
-For strict manual-only Claude Code behavior, add `disable-model-invocation: true` inside the copied SKILL.md YAML frontmatter (also documented by Copilot CLI for its host-specific configuration). The included `agents/openai.yaml` disables implicit invocation in Codex. The portable skill's instruction to run only on explicit requests is not an enforcement guarantee for other hosts. See [platform compatibility](references/platform-compatibility.md). Keep normal approval prompts and sandbox enabled. Restart/reload if needed by host and test on a disposable project.
+For strict manual-only Claude Code behavior, add `disable-model-invocation: true` inside the copied SKILL.md YAML frontmatter (also documented by Copilot CLI for its host-specific configuration). The included `agents/openai.yaml` disables implicit invocation in Codex. The portable skill's instruction to run only on explicit requests is not an enforcement guarantee for other hosts. See [platform compatibility](../useless/references/platform-compatibility.md). Keep normal approval prompts and sandbox enabled. Restart/reload if needed by host and test on a disposable project.
 
 ## Usage
 These are prompts in the agent, not shell commands. Examples:
@@ -31,6 +31,6 @@ Provide target, outcome, constraints, budget and existing benchmark artifacts wh
 Scope and baseline, evidence-backed findings, current research with benchmark comparability, decision alternatives, protected constraints, proposed experiments with approval and rollback, and a compact self-audit. A retain/no-change verdict is success when justified.
 
 ## Development and release
-Run `python3 tests/validate_skill.py` from this directory (development check requires PyYAML; runtime skill does not). If installed, also use the official `skills-ref validate .`. Run the behavioral cases in `evals/evals.json` in an isolated host with synthetic evidence before public release. Compare with a no-skill baseline; log actual host/model settings and tool traces. See `RELEASE_CHECKLIST.md`.
+Run `python3 tests/validate_skill.py` from this directory (development check requires PyYAML; runtime skill does not). If installed, also use the official `skills-ref validate useless`. Run the behavioral cases in `evals/evals.json` in an isolated host with synthetic evidence before public release. Compare with a no-skill baseline; log actual host/model settings and tool traces. See `docs/RELEASE_CHECKLIST.md`.
 
 The canonical skill is portable; Codex-specific invocation metadata is optional and can be ignored by other hosts. No public repository has been created as part of this package.

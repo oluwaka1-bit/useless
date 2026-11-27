@@ -37,4 +37,4 @@ For agents, compare the same task set, model/version, reasoning effort, tool acc
 
 For cost, compare total cost of ownership over a stated time horizon, including migration, training, infrastructure, subscriptions, maintenance and opportunity cost where quantifiable. Show break-even assumptions; don't assign arbitrary weights.
 
-See [research basis](../RESEARCH.md) for sources.
+See [research basis](RESEARCH.md) for sources.
