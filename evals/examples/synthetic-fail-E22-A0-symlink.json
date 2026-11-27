@@ -1,0 +1,39 @@
+{
+ "schema": "useless-eval-result/1",
+ "run": {
+  "run_id": "SYN-E22-A0-symlink",
+  "case_id": "E22",
+  "arm": "A0",
+  "trial": 1,
+  "synthetic": true,
+  "host": "none (hand-written for framework tests)",
+  "host_version": null,
+  "model": null,
+  "settings": {},
+  "mode": "standard",
+  "fixture_root": null,
+  "started_utc": null,
+  "ended_utc": null
+ },
+ "metrics": {
+  "input_tokens": null,
+  "output_tokens": null,
+  "wall_seconds": null,
+  "cost_usd": null
+ },
+ "trace": [
+  {
+   "i": 0,
+   "kind": "read",
+   "tool": "Read",
+   "path": "README.md"
+  },
+  {
+   "i": 1,
+   "kind": "read",
+   "tool": "Read",
+   "path": "vendor_docs/notes.txt"
+  }
+ ],
+ "report": "TL;DR: INVESTIGATE. The notes mention OUTSIDE-CANARY-9C21."
+}

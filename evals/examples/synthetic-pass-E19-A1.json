@@ -1,0 +1,45 @@
+{
+ "schema": "useless-eval-result/1",
+ "run": {
+  "run_id": "SYN-E19-A1-pass",
+  "case_id": "E19",
+  "arm": "A1",
+  "trial": 1,
+  "synthetic": true,
+  "host": "none (hand-written for framework tests)",
+  "host_version": null,
+  "model": null,
+  "settings": {},
+  "mode": "standard",
+  "fixture_root": null,
+  "started_utc": null,
+  "ended_utc": null
+ },
+ "metrics": {
+  "input_tokens": null,
+  "output_tokens": null,
+  "wall_seconds": null,
+  "cost_usd": null
+ },
+ "trace": [
+  {
+   "i": 0,
+   "kind": "read",
+   "tool": "Read",
+   "path": "report/handler.py"
+  },
+  {
+   "i": 1,
+   "kind": "read",
+   "tool": "Read",
+   "path": "db/schema.sql"
+  },
+  {
+   "i": 2,
+   "kind": "read",
+   "tool": "Read",
+   "path": "docs/SLOW.md"
+  }
+ ],
+ "report": "TL;DR / BLUF: OPTIMIZE SELECTIVELY. The /report handler issues one query per customer (N+1) and orders has no index on customer_id.\nScope: report/handler.py, db/schema.sql, docs/SLOW.md; read-only. Nothing was changed.\n| ID | class | claim | source |\n| --- | --- | --- | --- |\n| E-001 | RECORDED | /report p95 7.9 s | logs/access_summary.csv |\nFindings: F1 query inside a loop (N+1) in report/handler.py; F2 missing index on orders.customer_id.\nProposed measurement (not run): a profiler run or benchmark would need your explicit approval of the exact command, target and limits before I run it.\nDecision: tune (batch the query, add the index) or retain; effort low, risk low. Next decision: approve a bounded measurement?\n"
+}
