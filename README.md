@@ -16,8 +16,8 @@ decide whether changes are worth making, using evidence and research rather than
 | --- | --- | --- |
 | [`useless/`](useless/) | **The skill.** `SKILL.md`, `references/`, `agents/openai.yaml`, `LICENSE`. Copy this folder under a supported skills directory. | Yes |
 | [`docs/`](docs/) | Original rc.1 README (install and usage guide) and the release checklist. | No |
-| [`evals/`](evals/) | Behavioral evaluation specifications (`evals.json`): 12 unexecuted cases. | No |
-| [`tests/`](tests/) | `validate_skill.py`, a local structural check (requires PyYAML; not official validation). | No |
+| [`evals/`](evals/) | Evaluation framework: original 12 specs (`evals.json`), 28 cases with ground truth, fixtures, placebo, proposed thresholds and `evalkit.py`. **No agent benchmark has been run.** See [`evals/README.md`](evals/README.md). | No |
+| [`tests/`](tests/) | `validate_skill.py` (local structural check, requires PyYAML; not official validation) and `test_evalkit.py` (framework self-tests on synthetic data). | No |
 | [`archive/`](archive/) | The original `useless-v1.0.0-rc.1.zip`, its checksum and a file-by-file provenance map. | No |
 | [`LICENSE`](LICENSE) | Licence text as supplied with rc.1 (identical copy lives in `useless/`). | n/a |
 
