@@ -6,7 +6,7 @@
 | Date | 2026-11-27 |
 | Verified baseline | branch `claude/relaxed-newton-x4o0w2` at `b0fb2ab` (P0.5); `main` at `a991be1`; draft PR #1 open, unmerged; repository private |
 | Scope | Single canonical record of the 20 approved planning decisions (D1-D6, R1-R6, PRE1-PRE8), their reconciliation with the repository, the dependency-aware roadmap and proposed (unfrozen) acceptance criteria |
-| Amendments | A1 (2026-11-27): preparation decisions PRE1-PRE8 added (section 1.1); affected rows in sections 3, 4, 6, 7, 8 and 9 updated. Baseline for A1: `6148764` |
+| Amendments | A1 (2026-11-27): preparation decisions PRE1-PRE8 added (section 1.1); affected rows in sections 3, 4, 6, 7, 8 and 9 updated. Baseline for A1: `6148764`. A2 (2026-11-27): P0.1 step 1 provenance inventory recorded in `archive/PROVENANCE.md`; section 7 plan and owner questions updated. Baseline for A2: `09d7757` |
 | Supersedes | Nothing. The Phase 1 plan was never committed; [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) (rc.1, preserved verbatim) and [`evals/PROTOCOL.md`](../evals/PROTOCOL.md) remain authoritative for their own scope and are referenced, not duplicated |
 
 **USELESS** - Universal System Efficiency, Lean Engineering and Scientific Scrutiny.
@@ -125,7 +125,7 @@ Existing task IDs (P0.1-P1.4) are kept; new IDs are added. Nothing below is auth
 | P0.4 | Minimal runtime safety/output corrections S1-S5 | P0.2 | Done (`e1065c5`) |
 | P0.5 | Evaluation framework, 28 cases, placebo, proposed thresholds | P0.4 | Done (`b922076`, `6d8e316`, `b0fb2ab`) |
 | P0.6 | This architecture baseline | P0.5 | This commit |
-| P0.1 | Provenance audit (PRE2), then licensing reconciliation: notice `Copyright 2026 Oluwainfinite LLC` and LLC attribution (PRE3, PRE8) | Owner legal verification of ownership/assignment | Blocked on owner |
+| P0.1 | Provenance audit (PRE2), then licensing reconciliation: notice `Copyright 2026 Oluwainfinite LLC` and LLC attribution (PRE3, PRE8) | Owner legal verification of ownership/assignment | Step 1 inventory done (`archive/PROVENANCE.md`); step 2 blocked on owner answers Q1-Q12 (section 7) |
 | P0.3 | Re-verify Agent Skills spec, host docs and research sources; run official validator | Network allowlist approval | Blocked on network |
 | P0.7 | Evaluation readiness: A3 arm, local-vs-conformance split, neutral prompts for A0/A2, proxy calibration plan, objective profiles (PRE6); thresholds frozen only after pilot evidence and before confirmatory runs | P0.5; owner review of thresholds | Not started |
 | P0.8 | Community files: CONTRIBUTING, SECURITY (reporting channel), CODE_OF_CONDUCT, sanitized voluntary feedback templates (PRE7) | P0.1 | Not started |
@@ -208,17 +208,47 @@ Blockers (no licence file was changed by this record):
    tools or research sources used. Do not assume AI-generated material is independently copyrightable.
 3. **Name clearance.** Trademark or naming conflict review for "USELESS" (U6).
 
-Reconciliation plan for P0.1 (proposed, not executed):
+Step 1 inventory (sources, classes, third-party findings, assignment requirements, provider terms to verify):
+[`archive/PROVENANCE.md`](../archive/PROVENANCE.md), section "Intellectual-property provenance inventory".
 
-1. Owner completes the provenance audit and confirms the verified holder and year (intended: `Copyright 2026 Oluwainfinite LLC`),
-   including any assignment from individual contributors to the LLC.
-2. Keep the Apache-2.0 text in `LICENSE` and `useless/LICENSE` byte-identical; decide whether to add a `NOTICE`
-   file with the copyright line (Apache-2.0 section 4(d)) rather than editing the licence appendix.
-3. Replace "Proposed" / "pending owner review" wording in `README.md` and `docs/README-rc1.md` (note: editing
-   `docs/README-rc1.md` changes a provenance-tracked file; record it in `archive/PROVENANCE.md`).
-4. Add the "Oluwainfinite LLC open-source project" attribution (PRE8) to `README.md` in the same change as the notice.
-5. Add `CONTRIBUTING.md` with an inbound licence statement (for example a DCO sign-off), decided by the owner (P0.8).
-6. Re-run validators; record the change in PROVENANCE.
+Step 2 licensing reconciliation (proposed, not executed; requires owner answers and approval):
+
+1. Keep `LICENSE` and `useless/LICENSE` byte-identical to the rc.1 Apache-2.0 text. Do not fill in the appendix.
+2. Add identical `NOTICE` files at the repository root and in `useless/`, because the skill folder is distributed on
+   its own (Apache-2.0 section 4(d)):
+
+   ```text
+   USELESS - Universal System Efficiency, Lean Engineering and Scientific Scrutiny
+   Copyright 2026 Oluwainfinite LLC
+
+   Licensed under the Apache License, Version 2.0 (see LICENSE).
+   ```
+3. `README.md`: replace the "pending owner review" wording with the licence and copyright line, the
+   "Oluwainfinite LLC open-source project" attribution (PRE8) and, if the owner chooses (Q10), a short AI-assistance
+   statement.
+4. Leave `docs/README-rc1.md` verbatim as a historical record and mark it superseded from `README.md`. This amends
+   the earlier plan to edit it, so the provenance hash map stays valid (Q11).
+5. Keep the `SKILL.md` frontmatter `license: Apache-2.0` unchanged. Optional SPDX comment headers in
+   `evals/evalkit.py` and the tests are a separate, owner-approved change.
+6. Record the change in `archive/PROVENANCE.md`, re-run the validators, then do P0.8 (CONTRIBUTING with the chosen
+   inbound model, Q12).
+
+Owner questions (answers unblock step 2):
+
+| Q | Question |
+| --- | --- |
+| Q1 | When and in which jurisdiction was Oluwainfinite LLC formed? Did any USELESS work predate formation? |
+| Q2 | Did anyone besides you contribute ideas, text, code or review (contractor, colleague, friend)? |
+| Q3 | Does any employment, contractor or other agreement give anyone rights in work you create, including side projects? |
+| Q4 | ChatGPT: which plan (Free, Plus, Pro, Team, Enterprise or API), personal or LLC account, approximate dates, and which features (chat, Deep Research, Codex)? |
+| Q5 | Claude: which plan, personal or LLC account, and dates? Was Claude used before this repository existed, for example for rc.1? |
+| Q6 | Which tool produced v0.1, the Deep Research report and the rc.1 ZIP? Do you still have v0.1, the report and conversation exports, and may they be archived privately as provenance records? |
+| Q7 | Did you paste or adapt any third-party text, code, templates or other skills into prompts or files? If so, which? |
+| Q8 | Will you sign a written IP assignment from yourself to Oluwainfinite LLC covering prior and future USELESS work? Will counsel review it? |
+| Q9 | Is 2026 the correct year for all material, or was any of it created earlier? |
+| Q10 | Do you want a public AI-assistance statement in `README.md`, and with what wording? |
+| Q11 | Do you approve keeping `docs/README-rc1.md` verbatim as a historical record (recommended)? |
+| Q12 | Inbound model for future contributors: DCO sign-off (recommended, lightweight) or a CLA? |
 
 ## 8. Proposed acceptance criteria (not frozen)
 
