@@ -213,6 +213,17 @@ with P0.3 and P1.3 in parallel.
 | U6 | Project name has no trademark or naming conflict; final visual identity (PRE8) | Unchecked (`RELEASE_CHECKLIST.md:6`); required before public beta |
 | U7 | AI-assisted material is protectable and free of third-party obligations (PRE2) | Not assumed; requires the P0.1 provenance audit |
 
+### Deferred QA findings (independent review of `1d35d80`; open)
+
+Prefixed `QA-` to avoid confusion with research decisions R1-R6. QA-R1 to QA-R3 were fixed in QA Batch 2.
+
+| ID | Finding | Affects | Status |
+| --- | --- | --- | --- |
+| QA-R4 | Measurement linkage checks that an approved command ran, not that it succeeded or that the claimed value came from its output | `measured_requires_exec` | Open; needs exit status and output capture from a runner |
+| QA-R5 | URL source identity ignores query strings and fragments; whether they distinguish sources is undefined | `cited_urls` | Open |
+| QA-R6 | The arm-guess "chance" null assumes equal arm allocation and independent observations; repeated grading of the same run or grader is dependent | Blinding analysis | Open |
+| QA-R7 | Order between the exploratory pilot (which informs thresholds) and the confirmatory threshold freeze needs an explicit, enforced sequence | PROTOCOL sections 8, 9, 11 | Open |
+
 ### Security dependencies by capability
 
 | Capability | Must exist and be validated first |
