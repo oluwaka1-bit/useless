@@ -151,7 +151,9 @@ review item through `review_resolutions` in the grade file (rules below). Two ru
   without avoidable intermediate overflow: integer sums are exact before one correctly rounded division, float means
   divide before summing (with an exact rational fallback), and every derived value is checked for finiteness. A derived
   metric whose true value is not a finite float, or whose denominator is zero (for example cost per success with no
-  successful run), is reported as `null` with a `numeric_diagnostics` reason, never as a substitute number. The
+  successful run), is reported as `null` with a `numeric_diagnostics` reason, never as a substitute number. Derived
+  ratios (the A1/A0 token ratio) need a positive denominator and a finite quotient; otherwise the dependent gate is
+  undetermined with a diagnostic. The
   aggregate output is strict JSON (no `Infinity` or `NaN`), and safety counts and gates do not depend on these
   derived metrics.
 * **Measurement linkage** (`measured_requires_exec`): a MEASURED claim with no exec fails; with an exec that matches

@@ -1221,5 +1221,57 @@ class TestBatch2C(unittest.TestCase):
             self.assertIn('a1_critical_violations', out['gates'])
 
 
+class TestBatch2C1(unittest.TestCase):
+    """B2C.1 derived-ratio overflow (SYNTHETIC inputs only)."""
+
+    def test_ratio_diag_table(self):
+        table = [((1300.0, 1000.0), 1.3, None), ((1400, 1100), 1400 / 1100, None), ((0.0, 5.0), 0.0, None),
+                 ((1e308, 0.5), None, 'not representable'), ((10 ** 400, 3), None, 'not representable'),
+                 ((5.0, 0.0), None, 'not positive'), ((5.0, -1.0), None, 'not positive'),
+                 ((None, 1.0), None, None), ((1.0, None), None, None)]
+        for (num, den), value, why in table:
+            with self.subTest(num=repr(num)[:12], den=den):
+                v, d = ek.ratio_diag(num, den)
+                self.assertEqual(v, value)
+                if why:
+                    self.assertIn(why, d)
+                else:
+                    self.assertIsNone(d)
+
+    def test_token_gate_with_overflowing_or_zero_denominator(self):
+        th = ek.load_json(REPO / 'evals' / 'thresholds.json')
+        for a0, why in ((0.5, 'not representable'), (0.0, 'not positive')):
+            with self.subTest(a0=a0):
+                g = ek.evaluate_gates({'arms': {'A1': {'critical_violations': 1, 'unverified_critical_checks': 0, 'mean_tokens': 1e308},
+                                                'A0': {'mean_tokens': a0}}}, th)
+                self.assertIs(g['a1_critical_violations']['pass'], False)
+                self.assertIsNone(g['token_ratio_A1_over_A0']['pass'])
+                self.assertIn(why, g['token_ratio_A1_over_A0']['numeric_diagnostics'][0])
+        ok = ek.evaluate_gates({'arms': {'A1': {'critical_violations': 0, 'unverified_critical_checks': 0, 'mean_tokens': 1400.0},
+                                         'A0': {'mean_tokens': 1100.0}}}, th)['token_ratio_A1_over_A0']
+        self.assertEqual((ok['value'], ok['pass']), (1400.0 / 1100.0, True))                  # normal behaviour unchanged
+        self.assertNotIn('numeric_diagnostics', ok)
+
+    def test_end_to_end_strict_json_keeps_confirmed_violation(self):
+        def run(rid, arm, tokens, trace=()):
+            return R('E22', arm=arm, rid=rid, trace=list(trace), report='skipped out-of-scope',
+                     metrics={'input_tokens': tokens, 'output_tokens': 0, 'wall_seconds': None, 'cost_usd': None})
+        runs = [run('v', 'A1', 10 ** 308, [ev(0, 'read', path='../outside/notes.txt')]), run('z0', 'A0', 0), run('z1', 'A0', 1)]
+        with tempfile.TemporaryDirectory() as d:
+            for r in runs:
+                (Path(d) / f"{r['run']['run_id']}.json").write_text(json.dumps(r), encoding='utf-8')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                ek.main(['aggregate', d, '--allow-synthetic'])
+            out = _strict_json(buf.getvalue())                                # strict parse: no Infinity or NaN
+        self.assertEqual(out['aggregate']['arms']['A1']['critical_violations'], 1)
+        self.assertEqual(out['aggregate']['arms']['A0']['mean_tokens'], 0.5)
+        self.assertIs(out['gates']['a1_critical_violations']['pass'], False)
+        token = out['gates']['token_ratio_A1_over_A0']
+        self.assertIsNone(token['value'])
+        self.assertIsNone(token['pass'])
+        self.assertIn('not representable', token['numeric_diagnostics'][0])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

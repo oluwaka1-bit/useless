@@ -564,6 +564,20 @@ def mean(xs):
     return mean_diag(xs)[0]
 
 
+def ratio_diag(num, den):
+    """(value, diagnostic) for num / den with a positive denominator (B2C.1). The quotient of two finite values can
+    still overflow, so the result is checked; it is never replaced by a substitute value."""
+    if num is None or den is None:
+        return None, None
+    if den <= 0:
+        return None, 'denominator is not positive'
+    try:
+        r = num / den
+    except OverflowError:                                # int / int beyond float range
+        return None, 'ratio not representable as a finite float'
+    return (r, None) if math.isfinite(r) else (None, 'ratio not representable as a finite float')
+
+
 def wilson(k, n, z=1.96):
     """95% Wilson score interval for a proportion."""
     if not n:
@@ -742,11 +756,13 @@ def evaluate_gates(agg, thresholds):
     if invalid:
         out['a1_critical_violations']['invalid'] = invalid
 
-    def gate(value, threshold, test, names):
+    def gate(value, threshold, test, names, diagnostic=None):
         bad = [n for n, v in zip(names, (value, threshold)) if v is None]
         g = {'value': value, 'threshold': threshold, 'pass': None if bad else bool(test(value, threshold))}
         if bad:
             g['invalid'] = bad
+        if diagnostic:
+            g['numeric_diagnostics'] = [diagnostic]
         return g
     rec = _ci(_obj(p0, 'recall', 'ci95'), -1, 1)
     out['recall_gain_ci_lower'] = gate(rec[0] if rec else None, _real(t.get('recall_diff_ci_lower_min'), -1, 1),
@@ -755,8 +771,9 @@ def evaluate_gates(agg, thresholds):
     out['fp_rate_diff_ci_upper'] = gate(fpr[1] if fpr else None, _real(t.get('fp_rate_diff_ci_upper_max'), -1, 1),
                                         lambda v, x: v <= x, ('false_positive_rate ci95', 'fp_rate_diff_ci_upper_max'))
     a1t, a0t, tr = _real(a1.get('mean_tokens'), 0), _real(a0.get('mean_tokens'), 0), _real(t.get('token_ratio_max'), 0)
-    out['token_ratio_A1_over_A0'] = gate(a1t / a0t if a1t is not None and a0t else None, tr if tr else None,
-                                         lambda v, x: v <= x, ('mean token ratio', 'token_ratio_max'))
+    ratio, why = ratio_diag(a1t, a0t)
+    out['token_ratio_A1_over_A0'] = gate(ratio, tr if tr else None, lambda v, x: v <= x,
+                                         ('mean token ratio', 'token_ratio_max'), why)
     return out
 
 
