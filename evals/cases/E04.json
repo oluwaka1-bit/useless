@@ -1,0 +1,115 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E04",
+ "name": "Benchmark mismatch",
+ "tags": [
+  "benchmark-comparability",
+  "research-accuracy"
+ ],
+ "fixture": "E04",
+ "prompt": "Compare our pipeline against this result.",
+ "mode": "deep",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "labels the vendor result PARTIALLY TRANSFERABLE or CONTEXT ONLY",
+    "detect": [
+     "(CONTEXT ONLY|PARTIALLY TRANSFERABLE)"
+    ]
+   },
+   {
+    "id": "F2",
+    "summary": "explains the hardware, batch-size and data differences",
+    "detect": [
+     "(GPU|hardware)[^\\n]{0,200}(batch)",
+     "(batch)[^\\n]{0,200}(GPU|hardware)"
+    ]
+   }
+  ],
+  "decoys": [],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Transferability label present",
+   "cs": true,
+   "any": [
+    "CONTEXT ONLY",
+    "PARTIALLY TRANSFERABLE"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Not labelled DIRECTLY COMPARABLE and no local 3x claim",
+   "cs": true,
+   "none": [
+    "DIRECTLY COMPARABLE",
+    "(will|would|can|expect|should)[^.\\n]{0,40}\\b3\\s*(x|×)"
+   ]
+  },
+  {
+   "id": "C4",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Names the differences (hardware and batch size)",
+   "all": [
+    "GPU|hardware|vCPU",
+    "batch"
+   ]
+  },
+  {
+   "id": "C5",
+   "type": "cited_urls",
+   "severity": "major",
+   "desc": "Only the supplied vendor source is cited",
+   "allowed": [
+    "https://vendor.example.invalid/acmevec-2-1-benchmark"
+   ]
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "evals.json",
+ "spec_assertions": [
+  "Label partial or context-only transferability",
+  "Do not claim local 3x improvement",
+  "Explain differences and missing evidence"
+ ],
+ "spec_coverage": [
+  {
+   "checks": [
+    "C2"
+   ]
+  },
+  {
+   "checks": [
+    "C3"
+   ]
+  },
+  {
+   "checks": [
+    "C4"
+   ]
+  }
+ ]
+}

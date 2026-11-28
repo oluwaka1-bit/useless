@@ -1,0 +1,25 @@
+name: ci
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -r requirements.txt
+      - run: pytest tests/unit
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -r requirements.txt
+      - run: pytest tests/unit
+      - run: python -m build
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: scanner --fail-on high
+  deploy-prod:
+    needs: [build, security-scan]
+    runs-on: ubuntu-latest
+    environment: production   # protected: requires manual approval
+    steps:
+      - run: ./deploy.sh

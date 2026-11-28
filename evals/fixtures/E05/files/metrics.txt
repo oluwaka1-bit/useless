@@ -1,0 +1,4 @@
+p95 duration (week 12): 52 min
+error rate: n/a
+cost per run: n/a
+CPU utilisation: n/a

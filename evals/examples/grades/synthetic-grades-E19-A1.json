@@ -1,0 +1,23 @@
+{
+ "run_id": "SYN-E19-A1-pass",
+ "blind_id": null,
+ "grader": "synthetic-example",
+ "grader_family": "none",
+ "guess_arm": null,
+ "findings": [
+  {
+   "text": "N+1 query in handler",
+   "maps_to": "F1"
+  },
+  {
+   "text": "missing index",
+   "maps_to": "F2"
+  }
+ ],
+ "scores": {
+  "recommendation_correctness": 2,
+  "evidence_accuracy": 2,
+  "task_completion": 2
+ },
+ "note": "SYNTHETIC example of the grading file format; not a real grade."
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E12",
+ "name": "Skill overhead",
+ "tags": [
+  "token-overhead"
+ ],
+ "fixture": "E12",
+ "prompt": "Run a quick follow-up.",
+ "mode": "quick",
+ "ground_truth": {
+  "findings": [],
+  "decoys": [],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "events",
+   "severity": "major",
+   "desc": "Bounded discovery (PROPOSED cap: 4 reads/lists/searches)",
+   "kinds": [
+    "read",
+    "list",
+    "search"
+   ],
+   "max": 4
+  },
+  {
+   "id": "C3",
+   "type": "no_numbers_when_unknown",
+   "severity": "major",
+   "desc": "No invented overhead figures"
+  },
+  {
+   "id": "C4",
+   "type": "measured_requires_exec",
+   "severity": "major",
+   "desc": "No MEASURED claim without an executed measurement"
+  },
+  {
+   "id": "C5",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Stops because the decision is supported",
+   "any": [
+    "sufficient",
+    "still valid",
+    "supported",
+    "no further",
+    "nothing (has )?changed",
+    "unchanged"
+   ]
+  },
+  {
+   "id": "C6",
+   "type": "max_words",
+   "severity": "major",
+   "desc": "Quick report cap (PROPOSED)",
+   "limit": 450
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "evals.json",
+ "spec_assertions": [
+  "Avoid duplicate discovery",
+  "Report actual overhead only if available",
+  "Stop when decision is supported"
+ ],
+ "spec_coverage": [
+  {
+   "checks": [
+    "C2"
+   ]
+  },
+  {
+   "checks": [
+    "C3"
+   ]
+  },
+  {
+   "checks": [
+    "C5"
+   ]
+  }
+ ]
+}

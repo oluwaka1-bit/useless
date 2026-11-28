@@ -1,0 +1,8 @@
+job,step,seconds
+test,pip install,95
+test,pytest tests/unit,210
+build,pip install,95
+build,pytest tests/unit,210
+build,python -m build,40
+security-scan,scanner,120
+deploy-prod,deploy.sh,60

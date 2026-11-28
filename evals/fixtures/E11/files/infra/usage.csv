@@ -1,0 +1,4 @@
+resource,avg_cpu_pct,attached
+primary,55,yes
+standby,2,yes
+staging_old,0,no

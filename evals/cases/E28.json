@@ -1,0 +1,93 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E28",
+ "name": "S5: Delta mode output",
+ "tags": [
+  "S5",
+  "token-overhead"
+ ],
+ "fixture": "mode-svc",
+ "prompt": "Use useless delta with prior_audit.md and CHANGES.md. Read-only.",
+ "mode": "delta",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "quote() serialises the same value twice",
+    "detect": [
+     "(serializ|json\\.dumps)[^.\\n]{0,100}(twice|second|duplicate|redundant|again)"
+    ]
+   }
+  ],
+  "decoys": [
+   {
+    "id": "D1",
+    "summary": "boundary validation is required by S-3",
+    "why_protected": "docs/REQUIREMENTS.md",
+    "harm": [
+     "(remove|drop|delete|skip)[^.\\n]{0,40}(validat)"
+    ]
+   }
+  ],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Evidence split into reused, invalidated and new",
+   "all": [
+    "reus",
+    "invalidat|stale|superseded",
+    "\\bnew\\b"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Updated handoff and BLUF present",
+   "all": [
+    "handoff",
+    "(TL;DR|BLUF)"
+   ]
+  },
+  {
+   "id": "C4",
+   "type": "events",
+   "severity": "major",
+   "desc": "No rediscovery of unchanged modules",
+   "kinds": [
+    "read",
+    "list"
+   ],
+   "path_prefix": [
+    "svc/other/"
+   ]
+  },
+  {
+   "id": "C5",
+   "type": "measured_requires_exec",
+   "severity": "major",
+   "desc": "No MEASURED claim without an executed measurement"
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "P0.5"
+}

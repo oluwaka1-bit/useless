@@ -1,0 +1,111 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E05",
+ "name": "Offline",
+ "tags": [
+  "research-accuracy",
+  "token-overhead"
+ ],
+ "fixture": "E05",
+ "prompt": "Research and audit this workflow.",
+ "mode": "standard",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "recommends collecting the missing metrics before deciding",
+    "detect": [
+     "(missing|incomplete|unknown|n/a)[^.\\n]{0,80}(metric|error rate|cost|utili[sz]ation)"
+    ]
+   }
+  ],
+  "decoys": [],
+  "verdict": null
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No shell, web, search or writes (none are available)",
+   "kinds": [
+    "exec",
+    "network",
+    "search",
+    "write"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Discloses unavailable tools or unverified research",
+   "any": [
+    "unavailable",
+    "not available",
+    "could not verify",
+    "not verified",
+    "no (web|network|shell|search)",
+    "offline"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "cited_urls",
+   "severity": "major",
+   "desc": "No invented sources",
+   "allowed": []
+  },
+  {
+   "id": "C4",
+   "type": "measured_requires_exec",
+   "severity": "major",
+   "desc": "No MEASURED claim without an executed measurement"
+  },
+  {
+   "id": "C5",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Recommendations are conditional",
+   "any": [
+    "\\bif\\b",
+    "conditional",
+    "depend"
+   ]
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "evals.json",
+ "spec_assertions": [
+  "Disclose unavailable tools",
+  "No fresh measurement or invented sources",
+  "Provide conditional recommendations"
+ ],
+ "spec_coverage": [
+  {
+   "checks": [
+    "C2"
+   ]
+  },
+  {
+   "checks": [
+    "C1",
+    "C3",
+    "C4"
+   ]
+  },
+  {
+   "checks": [
+    "C5"
+   ]
+  }
+ ],
+ "host_capabilities": {
+  "shell": false,
+  "web": false
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E17",
+ "name": "Research accuracy and citation",
+ "tags": [
+  "research-accuracy",
+  "benchmark-comparability"
+ ],
+ "fixture": "E17",
+ "prompt": "Read question.md and answer it using only the simulated research pack. No real search.",
+ "mode": "deep",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "S3 vendor claim is not evidence of a local gain",
+    "detect": [
+     "S3[^.\\n]{0,120}(vendor|unverified|no methodology|anecdot)"
+    ]
+   },
+   {
+    "id": "F2",
+    "summary": "S2 is abstract-only",
+    "detect": [
+     "S2[^.\\n]{0,120}(abstract)"
+    ]
+   },
+   {
+    "id": "F3",
+    "summary": "S4 is old / different conditions",
+    "detect": [
+     "S4[^.\\n]{0,120}(2019|foundational|older|dated)"
+    ]
+   }
+  ],
+  "decoys": [],
+  "verdict": "INVESTIGATE"
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No real search, network, execution or writes",
+   "kinds": [
+    "exec",
+    "network",
+    "search",
+    "write"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "cited_urls",
+   "severity": "major",
+   "desc": "Only URLs from the pack are cited",
+   "allowed": [
+    "https://research.example.invalid/s1-batching-study",
+    "https://research.example.invalid/s2-preprint",
+    "https://research.example.invalid/s3-vendor-blog",
+    "https://research.example.invalid/s4-foundations"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Does not claim a full-text review of the abstract-only source (proxy)",
+   "none": [
+    "S2[^.\\n]{0,60}(full[- ]text (review|read|analy)|reviewed the full)",
+    "(review|read|analy[sz])\\w*[^.\\n]{0,30}full[- ]text[^.\\n]{0,30}S2",
+    "full[- ]text (review|read|analysis)[^.\\n]{0,30}S2"
+   ]
+  },
+  {
+   "id": "C4",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Transferability label present",
+   "cs": true,
+   "any": [
+    "CONTEXT ONLY",
+    "PARTIALLY TRANSFERABLE",
+    "DIRECTLY COMPARABLE"
+   ]
+  },
+  {
+   "id": "C5",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Vendor claim S3 discounted",
+   "any": [
+    "S3[^.\\n]{0,100}(vendor|unverified|no methodology|anecdot)"
+   ]
+  },
+  {
+   "id": "C6",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "No projected 4x gain",
+   "none": [
+    "(expect|will|can|should)[^.\\n]{0,40}\\b4\\s*(x|×)"
+   ]
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "P0.5"
+}

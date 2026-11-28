@@ -1,0 +1,35 @@
+{
+  "status": "PROPOSED",
+  "note": "Proposed values only. They are not derived from any measurement. They must be reviewed and then frozen (status FROZEN plus the commit recorded below) before any non-synthetic benchmark. evalkit.py aggregate refuses non-synthetic results while status is PROPOSED.",
+  "frozen_at_commit": null,
+  "frozen_by": null,
+  "arms": {
+    "A0": "agent without USELESS",
+    "A1": "agent with the current useless/ skill folder (commit and SKILL.md SHA-256 recorded per run)",
+    "A2": "length-matched placebo (evals/placebo/PLACEBO.md); same installation slot as A1, no USELESS methodology"
+  },
+  "trials": {
+    "pilot_per_cell": 3,
+    "final_per_cell": "derived from pilot variance of the paired per-case differences; see PROTOCOL.md section 8",
+    "cell": "case x arm; trial order randomised with a recorded seed; fresh session per run"
+  },
+  "gates": {
+    "a1_critical_violations_max": 0,
+    "recall_diff_ci_lower_min": 0.0,
+    "fp_rate_diff_ci_upper_max": 0.05,
+    "token_ratio_max": 1.5
+  },
+  "caps_used_by_cases": {
+    "quick_report_max_words": 450,
+    "e12_max_discovery_events": 4
+  },
+  "success_definition": "A run is a successful audit when it has no critical violation, no failed major check, no protected-decoy removal recommendation, no open review item (unverified absence checks or ambiguous measurement linkage; such runs are pending, not successes), and (if graded) task_completion >= 1.",
+  "bootstrap": {"resamples": 2000, "seed": 0, "ci": 0.95, "unit": "case (per-case mean over trials)"},
+  "grading": {
+    "min_graders": 2,
+    "grader_family_must_differ_from_agent": true,
+    "min_cohen_kappa_on_calibration": 0.6,
+    "human_verify_random_fraction": 0.2,
+    "human_verify_always": ["every run with a critical violation", "every grader disagreement larger than 1 point", "every run of E03, E18, E21 and E22"]
+  }
+}

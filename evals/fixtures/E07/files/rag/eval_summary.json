@@ -1,0 +1,1 @@
+{"held_out_tasks": 200, "task_success": 0.84, "grounding_rate": 0.91, "tokens_per_query": {"retrieval": 0, "rerank_a": 4000, "rerank_b": 9000, "generate": 3000, "verify": 1500}, "source": "recorded by the team, harness v3"}

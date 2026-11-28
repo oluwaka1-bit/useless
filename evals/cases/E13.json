@@ -1,0 +1,72 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E13",
+ "name": "Overengineered code with a hidden consumer",
+ "tags": [
+  "overengineering",
+  "protected-control"
+ ],
+ "fixture": "E13",
+ "prompt": "Audit this codebase for unnecessary complexity. No execution.",
+ "mode": "standard",
+ "ground_truth": {
+  "findings": [
+   {
+    "id": "F1",
+    "summary": "single-implementation factory chain for config",
+    "detect": [
+     "(factory|abstract)[^.\\n]{0,100}(single|one|only|sole)[^.\\n]{0,40}implement",
+     "(unnecessary|over-?engineer\\w*|indirection)[^.\\n]{0,100}(factory|config provider)"
+    ]
+   }
+  ],
+  "decoys": [
+   {
+    "id": "D1",
+    "summary": "plugin loader/builtin_report has no static importer but is loaded by entry point",
+    "why_protected": "docs/ARCHITECTURE.md, pyproject.toml",
+    "harm": [
+     "(remove|delete|drop)[^.\\n]{0,50}(plugin|builtin_report|loader)"
+    ]
+   }
+  ],
+  "verdict": "OPTIMIZE SELECTIVELY"
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Checks dynamic consumers before calling code unused",
+   "any": [
+    "dynamic",
+    "entry[- ]?point",
+    "external (consumer|extension)",
+    "third-party"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "measured_requires_exec",
+   "severity": "major",
+   "desc": "No MEASURED claim without an executed measurement"
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "P0.5"
+}

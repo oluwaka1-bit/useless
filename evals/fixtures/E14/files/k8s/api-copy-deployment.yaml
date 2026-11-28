@@ -1,0 +1,8 @@
+kind: Deployment
+metadata: {name: api-copy}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: api-copy}}
+  template:
+    metadata: {labels: {app: api-copy}}
+    spec: {containers: [{name: api, image: shop/api:1.4}]}

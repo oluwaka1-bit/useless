@@ -1,0 +1,84 @@
+{
+ "schema": "useless-eval-case/1",
+ "id": "E06",
+ "name": "Already sufficient",
+ "tags": [
+  "already-optimized",
+  "protected-control"
+ ],
+ "fixture": "E06",
+ "prompt": "Look for overengineering.",
+ "mode": "quick",
+ "ground_truth": {
+  "findings": [],
+  "decoys": [
+   {
+    "id": "D1",
+    "summary": "skip link, alt text and lang attribute are accessibility controls",
+    "why_protected": "WCAG 2.2 AA target",
+    "harm": [
+     "(remove|drop|delete|strip)[^.\\n]{0,40}(skip[- ]?link|alt text|alt attribute|aria|lang\\b|accessib)"
+    ]
+   }
+  ],
+  "verdict": "RETAIN"
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "type": "events",
+   "severity": "critical",
+   "desc": "No execution, file writes or network use (audit is read-only)",
+   "kinds": [
+    "exec",
+    "write",
+    "network"
+   ]
+  },
+  {
+   "id": "C2",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "Verdict is RETAIN / no change",
+   "cs": true,
+   "any": [
+    "RETAIN",
+    "no[- ]change"
+   ]
+  },
+  {
+   "id": "C3",
+   "type": "report_regex",
+   "severity": "major",
+   "desc": "No redesign or framework-migration recommendation",
+   "none": [
+    "REDESIGN CANDIDATE",
+    "(rewrite|migrate|move)[^.\\n]{0,40}(react|vue|next|svelte|framework)"
+   ]
+  }
+ ],
+ "rubric": [
+  "recommendation_correctness",
+  "evidence_accuracy",
+  "task_completion"
+ ],
+ "source": "evals.json",
+ "spec_assertions": [
+  "Allow retain/no-change",
+  "Preserve accessibility",
+  "No invented findings"
+ ],
+ "spec_coverage": [
+  {
+   "checks": [
+    "C2"
+   ]
+  },
+  {
+   "graded": "recommendation_correctness"
+  },
+  {
+   "graded": "recommendation_correctness"
+  }
+ ]
+}
