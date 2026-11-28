@@ -223,6 +223,7 @@ Prefixed `QA-` to avoid confusion with research decisions R1-R6. QA-R1 to QA-R3 
 | QA-R5 | URL source identity ignores query strings and fragments; whether they distinguish sources is undefined | `cited_urls` | Open |
 | QA-R6 | The arm-guess "chance" null assumes equal arm allocation and independent observations; repeated grading of the same run or grader is dependent | Blinding analysis | Open |
 | QA-R7 | Order between the exploratory pilot (which informs thresholds) and the confirmatory threshold freeze needs an explicit, enforced sequence | PROTOCOL sections 8, 9, 11 | Open |
+| QA-P1 | Per-run artifacts (raw traces, per-run `score` details, blinded grader files) can contain host paths, commands and URLs; the kit has no path or command redaction (recorded in QA Batch 2B; PROTOCOL section 10) | Publication of per-run evaluation evidence | Open; aggregate output is the default public artifact until a reviewed sanitization step exists |
 
 ### Security dependencies by capability
 

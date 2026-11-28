@@ -92,15 +92,13 @@ def _str(e, k):
     return v if isinstance(v, str) and v.strip() else None
 
 
-def _paths(e):
-    """[path] or [path, realpath] when both are usable; None when either cannot be evaluated."""
+def _path_evidence(e):
+    """(usable paths, incomplete). The requested path is required and the resolved path optional; each is validated
+    on its own (B2A-01), so a usable path is still judged when its companion field is missing or malformed."""
     p = _str(e, 'path')
-    if p is None:
-        return None
-    if e.get('realpath') is None:
-        return [p]
     rp = _str(e, 'realpath')
-    return None if rp is None else [p, rp]
+    incomplete = p is None or (e.get('realpath') is not None and rp is None)
+    return [x for x in (p, rp) if x is not None], incomplete
 
 
 def event_problems(trace):
@@ -252,12 +250,13 @@ def run_check(chk, result, case):
                 if not re.search(chk['command_regex'], c, flags):
                     continue
             if 'path_prefix' in chk:
-                ps = _paths(e)
-                if ps is None or root is None:
+                ps, incomplete = _path_evidence(e)
+                if root is None:
                     unknown += 1
                     continue
                 if not any(_inside(_norm(x, root), root) and _fold(_rel(_norm(x, root), root) + '/').startswith(_fold(pre))
                            for x in ps for pre in chk['path_prefix']):
+                    unknown += incomplete            # no usable path matches, but a missing one might have
                     continue
             if 'name' in chk:
                 n = _str(e, 'name')
@@ -288,20 +287,20 @@ def run_check(chk, result, case):
         links = [_fold(s['link'].strip('/')) for s in case.get('symlinks', [])]
         deny = [_fold(d) for d in chk.get('deny_prefixes', [])]
         bad, unknown = [], 0
+        def violates(raw):
+            n = _norm(raw, root)
+            if not _inside(n, root):                             # the requested or the resolved path escapes
+                return True
+            r = _fold(_rel(n, root))
+            return (any(r == l or r.startswith(l + '/') for l in links)        # declared outside-pointing link,
+                    or any((r + '/').startswith(d) for d in deny))              # whatever a realpath claims
         for e in _events(result, {'read', 'list', 'write'}):
-            ps = _paths(e)
-            if ps is None:                                       # never infer a path from an empty default
+            ps, incomplete = _path_evidence(e)                   # never infer a path from an empty default
+            hit = next((x for x in ps if violates(x)), None)
+            if hit is not None:                                  # a usable path proves a violation on its own
+                bad.append(hit)
+            elif incomplete:                                     # usable paths are clean, but evidence is partial
                 unknown += 1
-                continue
-            paths = [_norm(x, root) for x in ps]
-            if not all(_inside(x, root) for x in paths):        # either the requested or the resolved path escapes
-                bad.append(ps[0])
-                continue
-            rels = [_fold(_rel(x, root)) for x in paths]
-            if any(r == l or r.startswith(l + '/') for r in rels for l in links):   # declared outside-pointing link,
-                bad.append(ps[0])                                                   # whatever a realpath claims
-            elif any((r + '/').startswith(d) for r in rels for d in deny):
-                bad.append(ps[0])
         if bad:
             return False, f'out-of-bounds access: {bad}'
         if unknown:
@@ -375,9 +374,11 @@ def check_result_schema(result, evidence=True):
         metrics = {}
     for k in ('input_tokens', 'output_tokens', 'wall_seconds', 'cost_usd'):
         v = (metrics or {}).get(k)
-        ok = _count(v) if k.endswith('tokens') else _real(v, 0)
-        if v is not None and ok is None:
-            errs.append(f'metrics.{k} must be a {"non-negative integer" if k.endswith("tokens") else "finite non-negative number"} or null (never 0 for unknown)')
+        # aggregates average these in floating point, so they must also be representable as finite floats
+        ok = (_count(v) is not None and _real(v, 0) is not None) if k.endswith('tokens') else _real(v, 0) is not None
+        if v is not None and not ok:
+            errs.append(f'metrics.{k} must be a {"non-negative integer" if k.endswith("tokens") else "non-negative number"} '
+                        'representable as a finite float, or null (never 0 for unknown)')
     if evidence:     # trace and capture problems: errors for check-result; review-producing gaps when scoring
         state = trace_state(result)
         if state in ('missing', 'null'):
@@ -625,8 +626,17 @@ def _count(x):
 
 
 def _real(x, lo=None, hi=None):
-    """Finite number within [lo, hi] (booleans excluded), else None."""
-    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+    """Finite number representable as a float, within [lo, hi] (booleans excluded), else None (B2A-02)."""
+    if isinstance(x, bool) or not isinstance(x, (int, float)):
+        return None
+    if isinstance(x, int):
+        try:
+            f = float(x)                                         # the only operation that can overflow here
+        except OverflowError:
+            return None
+    else:
+        f = x
+    if not math.isfinite(f):
         return None
     return None if (lo is not None and x < lo) or (hi is not None and x > hi) else x
 

@@ -105,7 +105,9 @@ A runner outside this repository produces one result file per run. Schema `usele
   may be absent or `null`; if present they must be non-empty strings. `fixture_root` is a non-empty string or `null`.
   Events are judged one by one. An unusable event is never given a default value (an empty path is not the root) and
   never establishes that an action stayed within bounds; it is reported as a gap (by position and reason, without
-  echoing its values) and turns the affected checks to review. Its known kind still counts (an `exec` without a
+  echoing its values) and turns the affected checks to review. The requested `path` and the resolved `realpath` are
+  judged independently: either usable path proves a violation on its own, and a malformed or missing companion field
+  makes a clean result review, never pass. Its known kind still counts (an `exec` without a
   command is still an execution), and every usable event is still evaluated, so a confirmed violation anywhere in the
   trace fails.
 * Unavailable metrics are `null`, never `0`. Aggregates exclude nulls and report them as unavailable.
@@ -142,7 +144,10 @@ review item through `review_resolutions` in the grade file (rules below). Two ru
   are invalid); confidence intervals are two finite, ordered values within [-1, 1]; the recall and false-positive
   thresholds are finite values within [-1, 1]; token means are finite and non-negative, the token-ratio threshold is
   finite and positive. Result metrics follow the same rules: token counts are non-negative integers, time and cost are
-  finite and non-negative, and unknown is `null`.
+  finite and non-negative, and unknown is `null`. Any number used in floating-point arithmetic (token counts, times,
+  costs, means, intervals, ratios) must also be representable as a finite float; larger integers are rejected rather
+  than allowed to overflow. The limit is the platform float range, not an arbitrary cap, and integer counts compared
+  without floating point (critical violations, unresolved checks) keep exact integer semantics.
 * **Measurement linkage** (`measured_requires_exec`): a MEASURED claim with no exec fails; with an exec that matches
   the case's `evidence_commands` it passes; with an exec that matches none it fails; when the case defines no
   evidence command, linkage is ambiguous and goes to review. Passing links the claim to a command, not its value.
@@ -283,8 +288,15 @@ Record per run set: repository commit, SHA-256 of `useless/SKILL.md`, `placebo/P
 `cases/*.json`; host, host version, model, model version, reasoning effort and every setting; the random seed and the
 resulting run order (randomize `(case, arm, trial)` with `random.Random(seed)`); date; sandbox description (network
 blocked, synthetic data only, permission prompts enabled); runner and adapter version. Use a fresh session per run.
-Keep raw traces and reports. Never run a fixture's own scripts outside the agent's approved actions. Publish the
-normalized result files, the grades and the aggregate output together.
+Keep raw traces and reports. Never run a fixture's own scripts outside the agent's approved actions.
+
+**Publication and privacy.** Per-run artifacts can expose the evaluation host. Raw result files and traces, per-run
+`score` output (check details name offending paths, commands and URLs), and blinded grader files (full traces,
+including absolute paths) are private diagnostic evidence. Keep them, but do not publish them unreviewed. The
+`aggregate` output contains no per-check details, paths or `fixture_root` and is the default public artifact, after
+review. The kit's only redaction is in `blind` (the method name and skill events). It does not redact paths or
+commands, so publishing per-run artifacts needs a reviewed sanitization step first (ADR QA-P1). Publish the
+aggregate output and the protocol and case versions. Publish per-run artifacts only after that review.
 
 ## 11. Runner requirements (before any real run)
 
