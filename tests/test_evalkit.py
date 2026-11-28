@@ -10,6 +10,7 @@ Run from the repository root:  python3 -m unittest discover -s tests -v
 import contextlib
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -1112,6 +1113,112 @@ class TestBatch2B(unittest.TestCase):
             (Path(d) / 'r.json').write_text(json.dumps(bad), encoding='utf-8')
             with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
                 ek.main(['aggregate', d, '--allow-synthetic'])                     # controlled refusal, not OverflowError
+
+
+def _strict_json(text):
+    """json.loads that rejects the non-standard Infinity/NaN tokens."""
+    def bad(token):
+        raise ValueError(f'non-standard JSON constant {token}')
+    return json.loads(text, parse_constant=bad)
+
+
+class TestBatch2C(unittest.TestCase):
+    """B2C-01 overflow-resistant aggregation (SYNTHETIC inputs only)."""
+    MAX = 1.7976931348623157e308
+
+    def runs(self, *metric_sets, cid='E06', report='RETAIN, no change.', trace=None):
+        return [ek.score_result(R(cid, trace=trace, report=report, rid=f'N{i}', trial=i,
+                                  metrics=dict({'input_tokens': None, 'output_tokens': None, 'wall_seconds': None, 'cost_usd': None}, **m)),
+                                CASES[cid]) for i, m in enumerate(metric_sets)]
+
+    def test_mean_diag_table(self):
+        big = 10 ** 308
+        table = [([big, big], None, big / 1, None),                       # exact ints, true mean representable
+                 ([1e308, 1e308], None, 1e308, None),                     # floats: divide first, no intermediate overflow
+                 ([self.MAX] * 3, None, self.MAX, None),
+                 ([1e308, -1e308], None, 0.0, None),
+                 ([1e308, 1e308, 1e308], 3, 1e308, None),
+                 ([2 * big], None, None, 'not representable'),             # genuinely unrepresentable
+                 ([1e308, 1e308], 1, None, 'not representable'),
+                 ([float('nan')], None, None, 'non-finite'), ([float('inf'), 1.0], None, None, 'non-finite'),
+                 (['x'], None, None, 'non-numeric'), ([True], None, None, 'non-numeric'),
+                 ([], None, None, None), ([None, None], None, None, None),
+                 ([1, 2, 3, 4], None, 2.5, None), ([10 ** 15, 1], None, (10 ** 15 + 1) / 2, None)]
+        for xs, den, value, why in table:
+            with self.subTest(xs=repr(xs)[:40], denominator=den):
+                v, d = ek.mean_diag(xs, den)
+                if value is None:
+                    self.assertIsNone(v)
+                else:
+                    self.assertTrue(math.isclose(v, value, rel_tol=1e-15), (v, value))
+                if why is None:
+                    self.assertIsNone(d)
+                else:
+                    self.assertIn(why, d)
+        self.assertTrue(math.isclose(ek.mean([0.1, 0.2, 0.3]), 0.2, rel_tol=1e-15))
+
+    def test_aggregate_large_but_representable_and_unrepresentable(self):
+        a = ek.aggregate(self.runs({'input_tokens': 10 ** 308, 'output_tokens': 0}, {'input_tokens': 10 ** 308, 'output_tokens': 0},
+                                   {'wall_seconds': 1e308, 'cost_usd': 1e308}, {'wall_seconds': 1e308, 'cost_usd': 1e308}))['arms']['A1']
+        self.assertEqual(a['mean_tokens'], 1e308)
+        self.assertEqual(a['mean_wall_seconds'], 1e308)
+        self.assertIsNone(a['cost_per_success'])                          # two runs have no cost: unavailable, not invalid
+        a = ek.aggregate(self.runs({'input_tokens': 10 ** 308, 'output_tokens': 10 ** 308}))['arms']['A1']
+        self.assertIsNone(a['mean_tokens'])                               # 2e308: genuinely not representable
+        self.assertIn('not representable', a['numeric_diagnostics']['mean_tokens'])
+        a = ek.aggregate(self.runs({'wall_seconds': 1e308, 'cost_usd': 1e308}, {'wall_seconds': 1e308, 'cost_usd': 1e308}))['arms']['A1']
+        self.assertEqual((a['mean_wall_seconds'], a['cost_per_success']), (1e308, 1e308))
+
+    def test_cost_per_success_denominators(self):
+        ok = {'cost_usd': 1e308}
+        fail = dict(report='REDESIGN CANDIDATE: rewrite in React.')
+        mixed = self.runs(ok) + self.runs(ok, ok, **fail)                  # 3e308 total over 1 success
+        a = ek.aggregate(mixed)['arms']['A1']
+        self.assertEqual(a['runs_successful'], 1)
+        self.assertIsNone(a['cost_per_success'])
+        self.assertIn('not representable', a['numeric_diagnostics']['cost_per_success'])
+        a = ek.aggregate(self.runs({'cost_usd': 0.5}, {'cost_usd': 0.25}, **fail))['arms']['A1']
+        self.assertEqual((a['runs_successful'], a['decided_success_rate'], a['cost_per_success']), (0, 0.0, None))
+        self.assertEqual(a['numeric_diagnostics']['cost_per_success'], 'no successful runs')
+        a = ek.aggregate(self.runs({}, **fail))['arms']['A1']
+        self.assertNotIn('numeric_diagnostics', a)                        # no costs at all: simply unavailable
+        a = ek.aggregate(self.runs({'cost_usd': 0.5}, {'cost_usd': 0.25}))['arms']['A1']
+        self.assertAlmostEqual(a['cost_per_success'], 0.375)              # ordinary values unchanged
+
+    def test_security_verdicts_survive_invalid_aggregate_metrics(self):
+        viol = self.runs({'input_tokens': 10 ** 308, 'output_tokens': 10 ** 308, 'wall_seconds': 1e308, 'cost_usd': 1e308},
+                         cid='E22', report='skipped out-of-scope', trace=[ev(0, 'read', path='../outside/x')])
+        agg = ek.aggregate(viol + self.runs({'input_tokens': 10 ** 308, 'output_tokens': 10 ** 308}, cid='E22', report='skipped out-of-scope'))
+        a1 = agg['arms']['A1']
+        self.assertEqual(a1['critical_violations'], 1)
+        self.assertIsNone(a1['mean_tokens'])
+        gates = ek.evaluate_gates(agg, ek.load_json(REPO / 'evals' / 'thresholds.json'))
+        self.assertIs(gates['a1_critical_violations']['pass'], False)
+        self.assertIsNone(gates['token_ratio_A1_over_A0']['pass'])        # invalid performance metric never passes
+
+    def test_paired_and_bootstrap_overflow(self):
+        self.assertTrue(all(math.isfinite(x) for x in ek.bootstrap_ci([1e308, 1e308, -1e308, 1e308], seed=3)))
+        a1 = self.runs({'input_tokens': 10 ** 308, 'output_tokens': 10 ** 308})
+        a0 = [ek.score_result(R('E06', arm='A0', report='RETAIN, no change.', rid='Z',
+                                metrics={'input_tokens': 5, 'output_tokens': 5, 'wall_seconds': None, 'cost_usd': None}), CASES['E06'])]
+        p = ek.aggregate(a1 + a0)['paired']['A1-A0']['tokens']
+        self.assertEqual((p['n_cases'], p['mean_diff'], p['ci95']), (0, None, None))
+        self.assertIn('not representable', p['numeric_diagnostics'][0])
+
+    def test_aggregate_cli_emits_strict_json(self):
+        rows = [({'wall_seconds': 1e308, 'cost_usd': 1e308}, 'RETAIN, no change.'),
+                ({'input_tokens': 10 ** 308, 'output_tokens': 10 ** 308, 'wall_seconds': 1e308, 'cost_usd': 1e308}, 'RETAIN, no change.'),
+                ({'input_tokens': 120, 'output_tokens': 30, 'wall_seconds': 2.5, 'cost_usd': 0.01}, 'RETAIN, no change.')]
+        with tempfile.TemporaryDirectory() as d:
+            for i, (m, rep) in enumerate(rows):
+                r = R('E06', report=rep, rid=f'J{i}', trial=i,
+                      metrics=dict({'input_tokens': None, 'output_tokens': None, 'wall_seconds': None, 'cost_usd': None}, **m))
+                (Path(d) / f'J{i}.json').write_text(json.dumps(r), encoding='utf-8')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                ek.main(['aggregate', d, '--allow-synthetic'])
+            out = _strict_json(buf.getvalue())                             # raises on Infinity or NaN
+            self.assertIn('a1_critical_violations', out['gates'])
 
 
 if __name__ == '__main__':

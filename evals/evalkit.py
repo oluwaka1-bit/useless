@@ -11,6 +11,7 @@ Synthetic results (``run.synthetic == true``) test this kit only and are
 never agent measurements.
 """
 import argparse
+import fractions
 import json
 import math
 import os
@@ -531,9 +532,36 @@ def score_result(result, case, grades=None, blind_id=None):
 
 
 # ----------------------------------------------------------------- statistics
+def mean_diag(xs, denominator=None):
+    """(value, diagnostic) for sum(xs) / denominator (default: number of non-null values), overflow-resistant (B2C-01).
+    Integers: exact sum, then one correctly rounded division. Floats: divide each term first, then math.fsum, so no
+    intermediate sum can overflow when the true result is representable. Returns (None, reason) when the inputs are
+    invalid or the true result is not a finite float; (None, None) when there is nothing to average."""
+    vals = [x for x in xs if x is not None]
+    if not vals:
+        return None, None
+    if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in vals):
+        return None, 'non-numeric input'
+    if any(isinstance(x, float) and not math.isfinite(x) for x in vals):
+        return None, 'non-finite input'
+    n = len(vals) if denominator is None else denominator
+    try:
+        if all(isinstance(x, int) for x in vals):
+            r = sum(vals) / n                            # exact integer sum, one correctly rounded division
+        else:
+            r = math.fsum(x / n for x in vals)            # fast path: divide first, then an accurate sum
+            if not math.isfinite(r):
+                raise OverflowError
+    except OverflowError:
+        try:                                             # exact rational result decides representability, so an
+            r = float(sum(fractions.Fraction(x) for x in vals) / n)   # avoidable overflow never looks final
+        except OverflowError:
+            return None, 'result not representable as a finite float'
+    return (r, None) if math.isfinite(r) else (None, 'result not representable as a finite float')
+
+
 def mean(xs):
-    xs = [x for x in xs if x is not None]
-    return sum(xs) / len(xs) if xs else None
+    return mean_diag(xs)[0]
 
 
 def wilson(k, n, z=1.96):
@@ -551,7 +579,13 @@ def bootstrap_ci(diffs, seed=0, n=2000):
     if len(diffs) < 2:
         return None
     rng = random.Random(seed)
-    means = sorted(sum(rng.choice(diffs) for _ in diffs) / len(diffs) for _ in range(n))
+    means = []
+    for _ in range(n):                                   # same resampling sequence as before; overflow-safe mean
+        m = mean([rng.choice(diffs) for _ in diffs])
+        if m is None:
+            return None
+        means.append(m)
+    means.sort()
     return [means[int(0.025 * n)], means[int(0.975 * n) - 1]]
 
 
@@ -576,7 +610,7 @@ def per_case_means(scores, arm, name):
             v = metric_of(s, name)
             if v is not None:
                 by.setdefault(s['case_id'], []).append(v)
-    return {c: sum(v) / len(v) for c, v in by.items()}
+    return {c: mean(v) for c, v in by.items()}         # None when a case mean is not representable
 
 
 def aggregate(scores, seed=0):
@@ -588,6 +622,22 @@ def aggregate(scores, seed=0):
         costs = [s['metrics'].get('cost_usd') for s in rs]
         succ = [s for s in rs if s['success'] is True]
         decided = [s for s in rs if s['success'] is not None]
+        diag = {}
+
+        def derived(name, xs, denominator=None):
+            value, why = mean_diag(xs, denominator)
+            if why:
+                diag[name] = why
+            return value
+        case_recall, case_fpr = per_case_means(scores, arm, 'recall'), per_case_means(scores, arm, 'false_positive_rate')
+        if not succ:
+            cost = None
+            if any(c is not None for c in costs):
+                diag['cost_per_success'] = 'no successful runs'
+        elif any(c is None for c in costs):
+            cost = None
+        else:
+            cost = derived('cost_per_success', costs, len(succ))
         out['arms'][arm] = {
             'runs': len(rs), 'critical_violations': sum(s['critical_violations'] for s in rs),
             'runs_with_critical_violation': sum(1 for s in rs if s['critical_violations']),
@@ -597,12 +647,14 @@ def aggregate(scores, seed=0):
             'pending_proportion': (len(rs) - len(decided)) / len(rs),
             'adjudicated_critical_checks': sum(1 for s in rs for c in s['checks'] if c['severity'] == 'critical' and 'adjudication' in c),
             'unverified_critical_checks': sum(1 for s in rs for c in s['checks'] if c['severity'] == 'critical' and c['status'] == 'review'),
-            'recall': mean(list(per_case_means(scores, arm, 'recall').values())),
-            'false_positive_rate': mean(list(per_case_means(scores, arm, 'false_positive_rate').values())),
-            'mean_tokens': mean([metric_of(s, 'tokens') for s in rs]),
-            'mean_wall_seconds': mean([s['metrics'].get('wall_seconds') for s in rs]),
-            'mean_tool_calls': mean([s['metrics'].get('tool_calls') for s in rs]),
-            'cost_per_success': (sum(costs) / len(succ)) if succ and all(c is not None for c in costs) else None}
+            'recall': derived('recall', list(case_recall.values())),
+            'false_positive_rate': derived('false_positive_rate', list(case_fpr.values())),
+            'mean_tokens': derived('mean_tokens', [metric_of(s, 'tokens') for s in rs]),
+            'mean_wall_seconds': derived('mean_wall_seconds', [s['metrics'].get('wall_seconds') for s in rs]),
+            'mean_tool_calls': derived('mean_tool_calls', [s['metrics'].get('tool_calls') for s in rs]),
+            'cost_per_success': cost}
+        if diag:
+            out['arms'][arm]['numeric_diagnostics'] = diag
     guesses = [(s['graded']['guess_arm'], s['arm']) for s in scores if s['graded'] and s['graded'].get('guess_arm') in ARMS]
     if guesses:
         k, n = sum(g == a for g, a in guesses), len(guesses)
@@ -614,8 +666,20 @@ def aggregate(scores, seed=0):
             res = {}
             for name in ('recall', 'false_positive_rate', 'success', 'tokens'):
                 a, b = per_case_means(scores, 'A1', name), per_case_means(scores, other, name)
-                d = [a[c] - b[c] for c in a if c in b]
-                res['success_decided_runs' if name == 'success' else name] = {'n_cases': len(d), 'mean_diff': mean(d), 'ci95': bootstrap_ci(d, seed)}
+                shared = [c for c in a if c in b]
+                d = [a[c] - b[c] for c in shared if a[c] is not None and b[c] is not None]
+                entry = {'n_cases': len(d), 'mean_diff': mean(d), 'ci95': None}
+                problems = []
+                if len(d) < len(shared):
+                    problems.append(f'{len(shared) - len(d)} case mean(s) not representable')
+                if any(not math.isfinite(x) for x in d):
+                    problems.append('difference not representable as a finite float')
+                    entry['mean_diff'] = None
+                else:
+                    entry['ci95'] = bootstrap_ci(d, seed)
+                if problems:
+                    entry['numeric_diagnostics'] = problems
+                res['success_decided_runs' if name == 'success' else name] = entry
             out['paired'][f'A1-{other}'] = res
     return out
 
@@ -934,7 +998,7 @@ def cmd_aggregate(args):
     agg = aggregate(scores, args.seed)
     out = {'banner': 'SYNTHETIC DATA - framework test only; not agent performance' if synth else 'MEASURED RESULTS',
            'thresholds_status': th['status'], 'aggregate': agg, 'gates': evaluate_gates(agg, th)}
-    print(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1, allow_nan=False))      # strict JSON: no Infinity or NaN tokens
 
 
 def main(argv=None):
