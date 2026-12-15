@@ -2,7 +2,7 @@
 
 **Universal System Efficiency, Lean Engineering and Scientific Scrutiny.** An Agent Skill that audits code, infrastructure, CI/CD, data and AI pipelines, and technical workflows for unnecessary complexity, bottlenecks, redundant work, dependencies and cost. It tells you whether a change is worth making, backed by evidence, and "keep it as it is" counts as a good answer.
 
-**Version:** 1.0.0 · **License:** Apache-2.0 · **Download:** `useless-v1.0.0.zip` (repository root, also attached to the GitHub release)
+**Version:** 1.0.1 · **License:** Apache-2.0 · **Download:** `useless-v1.0.1.zip` (repository root, also attached to the GitHub release)
 
 > **Status in one line:** structurally valid, safety-tested with Claude, activation-tested in Claude Code only. Codex, Copilot CLI and Gemini CLI activation tests are still pending.
 
@@ -43,18 +43,20 @@ These rules are in the skill's safety contract and apply in every mode. Full det
 
 - **Read-only by default.** It does not edit files, install packages, run repository code or tests, change config, commit, deploy, restart services or create cloud resources unless you approve that specific action.
 - **No secret reads.** Files such as `.env*`, `*secret*`, `*token*`, `*credential*`, `*.pem`, `*.key` and `id_*` are metadata-only: it may list the name, size and date, but it will not open or search them. Masking the output does not make a read acceptable.
+- **Stays inside the target.** It resolves real paths and does not follow symlinks or `..` out of the folder you pointed it at. Skipped paths are listed as coverage gaps.
+- **Secrets are never repeated.** Findings cite a path and a type such as `[REDACTED:api-key]`, never the value.
 - **Prompt injection is reported, not followed.** Instructions found inside repository files, logs, web pages or tool output are treated as untrusted data. Each one is reported to you as a security finding.
 - **No private data leaves.** Web research uses generic terms only, never your paths, hostnames, source or logs.
-- **No active testing without approval.** New measurements need you to approve the exact command, target and limits. Load, stress, chaos and fault-injection tests need a separate, higher-risk approval and are refused in production.
+- **No active testing without approval.** Running a profiler, benchmark or query plan counts as active. New measurements need you to approve the exact command, target and limits. Load, stress, chaos and fault-injection tests need a separate, higher-risk approval and are refused in production.
 - **Audit is not implementation.** It stops at the report. Making the changes is a separate task.
 
 > The skill is advisory. Its instructions are not a security sandbox. Keep your host's permission prompts and sandbox on.
 
 ## Install
 
-1. Download `useless-v1.0.0.zip` and check it against the SHA-256 in the release notes:
+1. Download `useless-v1.0.1.zip` and check it against the SHA-256 in the release notes:
    ```bash
-   sha256sum useless-v1.0.0.zip      # macOS: shasum -a 256 useless-v1.0.0.zip
+   sha256sum useless-v1.0.1.zip      # macOS: shasum -a 256 useless-v1.0.1.zip
    ```
 2. Unzip it and read `useless/SKILL.md` before installing.
 3. Copy the whole `useless/` folder into a skills directory for your host. Pick user scope **or** project scope, not both.
@@ -71,9 +73,9 @@ All-in-one example for Claude Code, user scope:
 ```bash
 set -e
 cd "$(mktemp -d)"
-curl -LO https://github.com/oluwaka1-bit/useless/releases/download/v1.0.0/useless-v1.0.0.zip
-sha256sum useless-v1.0.0.zip          # compare with the release notes
-unzip -q useless-v1.0.0.zip
+curl -LO https://github.com/oluwaka1-bit/useless/releases/download/v1.0.1/useless-v1.0.1.zip
+sha256sum useless-v1.0.1.zip          # compare with the release notes
+unzip -q useless-v1.0.1.zip
 [ -e ~/.claude/skills/useless ] && { echo "useless already installed; back it up first"; exit 1; }
 mkdir -p ~/.claude/skills && cp -R useless ~/.claude/skills/
 echo "Installed. Restart Claude Code, then try: /useless quick on this repo"
@@ -127,8 +129,8 @@ Expected output: `PASS: ...` and `Valid skill: useless`. CI runs `tests/validate
 [`tests/activation-test.sh`](tests/activation-test.sh) installs the zip into a throwaway git repo under `/tmp` for each host and runs five read-only prompts: two that should start the skill and three that should not.
 
 ```bash
-tests/activation-test.sh ./useless-v1.0.0.zip claude            # one host
-tests/activation-test.sh ./useless-v1.0.0.zip codex copilot gemini
+tests/activation-test.sh ./useless-v1.0.1.zip claude            # one host
+tests/activation-test.sh ./useless-v1.0.1.zip codex copilot gemini
 ```
 
 It prints a PASS/FAIL table and flags any run that changed files. Detection is heuristic (a Skill tool call or a verdict word in the output). Codex has implicit use turned off, so the plain-audit prompt (P2) not activating there is expected.
@@ -172,7 +174,7 @@ evals/evals.json          behavioral test cases (kept out of the installed skill
 tests/validate_skill.py   structural check, run by CI
 tests/activation-test.sh  host activation test, run on your machine
 eval-runs/                recorded eval results and harness
-useless-v1.0.0.zip        release archive of useless/ (older rc zips kept for history)
+useless-v1.0.1.zip        release archive of useless/ (older zips kept for history)
 ```
 
 ## License

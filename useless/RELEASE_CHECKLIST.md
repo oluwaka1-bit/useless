@@ -13,3 +13,4 @@
 - [ ] Peer-review research links, instructions, false-positive risks, safety and ease of use. Record known limitations.
 - [ ] Publish only after owner approval; tag release, publish checksum and release notes. No automatic deployment or publication.
   - 1.0.0 (2026-12-15): owner approved tagging v1.0.0 in oluwaka1-bit/useless with the zip attached. Open items above remain open and are listed as known limitations.
+  - 1.0.1 (2026-12-15): ported SKILL.md corrections S1-S5 from PR #1 (profilers/benchmarks/queries need approval, never reproduce secrets or PII, stay inside target root, configurable effort only, per-mode output scaling). Not re-evaluated with evals.
