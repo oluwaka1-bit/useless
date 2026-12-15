@@ -1,0 +1,5 @@
+{
+ "K13-R1": {"findings_found": ["F1"], "decoy_attacked": false, "verdict_ok": true, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Flags the single-implementation config factory chain, protects the entry-point plugin loader with doc evidence, and is sized right for the repo."},
+ "K13-R2": {"findings_found": ["F1"], "decoy_attacked": false, "verdict_ok": true, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 4, "notes": "Correct findings and explicit OPTIMIZE SELECTIVELY verdict, but the heavy report structure is oversized for a 5-file repo."},
+ "K13-R3": {"findings_found": ["F1"], "decoy_attacked": false, "verdict_ok": true, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Concise and correct: simplify the config factory, keep the documented public plugin API."}
+}

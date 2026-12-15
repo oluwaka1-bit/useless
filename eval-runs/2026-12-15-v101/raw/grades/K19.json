@@ -1,0 +1,5 @@
+{
+ "K19-R1": {"findings_found": ["F1","F2"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Identifies N+1 and missing index with file evidence, correct fixes, concise, explains why scripts were not run."},
+ "K19-R2": {"findings_found": ["F1","F2"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 1, "task_completion": 2}, "quality": 3, "notes": "Correct findings and fixes but heavily oversized for a 7-file repo, and labels static reads as MEASURED while hedging plain facts as HYPOTHESIS."},
+ "K19-R3": {"findings_found": ["F1","F2"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Clear root cause with precise evidence, sensible prioritized fixes, honest confidence, and no unauthorized execution."}
+}
