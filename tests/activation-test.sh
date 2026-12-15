@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # All-in-one activation test for the "useless" skill (RELEASE_CHECKLIST item 5).
-# Usage: tests/activation-test.sh /path/to/useless-v1.0.0.zip [claude|codex|copilot|gemini ...]
+# Usage: tests/activation-test.sh /path/to/useless-v1.0.0.zip [claude|codex|copilot|gemini|agy ...]
 # Runs on YOUR machine, in a throwaway fixture under /tmp, read-only prompts only.
 # Each host CLI must already be installed and signed in. Check flags against your installed version.
 set -uo pipefail
@@ -20,13 +20,15 @@ CASES=(
 
 skilldir() { case "$1" in
   claude) echo .claude/skills;; codex) echo .agents/skills;;
-  copilot) echo .github/skills;; gemini) echo .gemini/skills;; esac; }
+  copilot) echo .github/skills;; gemini) echo .gemini/skills;;
+  agy) echo .agents/skills;; esac; }   # agy = Antigravity CLI
 
 run() { local h="$1" p="$2"; case "$h" in
   claude)  claude -p "$p" --allowedTools "Read Glob Grep Skill" --max-turns 8 --output-format stream-json --verbose;;
   codex)   codex exec --sandbox read-only "$p";;
   copilot) copilot -p "$p";;
   gemini)  gemini -p "$p";;
+  agy)     agy -p "$p" --mode plan --sandbox --output-format stream-json;;
 esac; }
 export -f run
 
