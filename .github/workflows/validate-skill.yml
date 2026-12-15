@@ -13,4 +13,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - run: python useless/tests/validate_skill.py
+      - run: python tests/validate_skill.py

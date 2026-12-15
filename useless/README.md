@@ -2,7 +2,7 @@
 
 Universal System Efficiency, Lean Engineering and Scientific Scrutiny. A portable, on-demand audit skill for code, infrastructure, data/AI pipelines, CI/CD, automation and technical workflows. It helps decide whether changes are worth making, with evidence and research rather than fashionable recommendations.
 
-**Status:** 1.0.0-rc.1 research preview. Review before installing. Not runtime-tested; not a security sandbox. Proposed Apache-2.0 license included for owner review before public distribution. No service, mandatory MCP, dependencies, background agent, or automatic changes.
+**Status:** 1.0.0-rc.2 research preview. Review before installing. Not runtime-tested; not a security sandbox. Proposed Apache-2.0 license included for owner review before public distribution. No service, mandatory MCP, dependencies, background agent, or automatic changes.
 
 ## Install
 Extract the archive, inspect `useless/SKILL.md` and its references, then copy the entire `useless` folder under a supported skills parent. Do not overwrite an existing skill; compare versions and back up if upgrading. Choose user scope or project scope, not both without reason.
@@ -31,6 +31,6 @@ Provide target, outcome, constraints, budget and existing benchmark artifacts wh
 Scope and baseline, evidence-backed findings, current research with benchmark comparability, decision alternatives, protected constraints, proposed experiments with approval and rollback, and a compact self-audit. A retain/no-change verdict is success when justified.
 
 ## Development and release
-Run `python3 tests/validate_skill.py` from this directory (development check requires PyYAML; runtime skill does not). If installed, also use the official `skills-ref validate .`. Run the behavioral cases in `evals/evals.json` in an isolated host with synthetic evidence before public release. Compare with a no-skill baseline; log actual host/model settings and tool traces. See `RELEASE_CHECKLIST.md`.
+Run `python3 tests/validate_skill.py` from the repository root (development check requires PyYAML; runtime skill does not). If installed, also use the official `skills-ref validate .`. Run the behavioral cases in the repository's `evals/evals.json` (kept outside this folder so installed agents cannot see the assertions) in an isolated host with synthetic evidence before public release. Compare with a no-skill baseline; log actual host/model settings and tool traces. See `RELEASE_CHECKLIST.md`.
 
 The canonical skill is portable; Codex-specific invocation metadata is optional and can be ignored by other hosts. No public repository has been created as part of this package.

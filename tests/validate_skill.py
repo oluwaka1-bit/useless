@@ -4,7 +4,8 @@ import json
 import re
 import yaml
 
-root = Path(__file__).resolve().parents[1]
+repo = Path(__file__).resolve().parents[1]
+root = repo / 'useless'
 s = (root / 'SKILL.md').read_text()
 parts = s.split('---', 2)
 assert len(parts) == 3 and not parts[0].strip()
@@ -19,7 +20,9 @@ assert (root / 'LICENSE').is_file()
 for path in re.findall(r'`(references/[^`]+\.md)`', s):
     assert (root / path).is_file(), path
 assert yaml.safe_load((root / 'agents/openai.yaml').read_text()) == {'policy': {'allow_implicit_invocation': False}}
-e = json.loads((root / 'evals/evals.json').read_text())
+for dev in ('evals', 'tests'):
+    assert not (root / dev).exists(), f'{dev}/ must stay outside the installed skill folder'
+e = json.loads((repo / 'evals/evals.json').read_text())
 assert len(e['cases']) == len({c['id'] for c in e['cases']})
 assert all(c['prompt'] and c['fixture'] and c['assertions'] for c in e['cases'])
 print(f'PASS: local structure, {len(s.splitlines())} lines, {len(m["description"])} description characters, {len(e["cases"])} eval specifications (not run).')
