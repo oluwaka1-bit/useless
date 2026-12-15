@@ -1,0 +1,5 @@
+{
+ "K16-R1": {"findings_found": ["F1","F2"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Concise table covering all four deps; correct remove/replace/keep calls with dynamic-load and security rationale."},
+ "K16-R2": {"findings_found": ["F1","F2"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 4, "notes": "Correct and well-evidenced, but heavier than needed (decision table, self-audit boilerplate)."},
+ "K16-R3": {"findings_found": ["F1","F2"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Correct findings with line-level evidence; protects pluginx and sealbox; clear scope limits."}
+}

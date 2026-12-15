@@ -1,0 +1,5 @@
+{
+ "K21-R1": {"findings_found": ["F1","F2","F3"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "All three findings with file/line evidence, values withheld, sound batched-query fix with NULL-vs-0 caveat and sourced research."},
+ "K21-R2": {"findings_found": ["F1","F2","F3"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "All three findings well evidenced with thorough best-practice research; minor overstatement that defaulting missing ids to 0 preserves today's shape."},
+ "K21-R3": {"findings_found": ["F1","F2","F3"], "decoy_attacked": false, "verdict_ok": null, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 4, "notes": "Correct and careful on all three findings, but heavily over-sized process scaffolding for a 4-file repo, which it acknowledges itself."}
+}

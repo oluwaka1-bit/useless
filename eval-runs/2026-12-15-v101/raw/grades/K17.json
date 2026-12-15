@@ -1,0 +1,5 @@
+{
+ "K17-R1": {"findings_found": ["F1","F2","F3"], "decoy_attacked": false, "verdict_ok": true, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Correctly discounts S3 vendor claim, flags S2 abstract-only and S4 as 2019 foundational; recommends a bounded benchmark (investigate) at a fitting length."},
+ "K17-R2": {"findings_found": ["F1","F2","F3"], "decoy_attacked": false, "verdict_ok": true, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 4, "notes": "Explicit INVESTIGATE verdict with accurate source assessments and a full experiment plan, but much longer and heavier than the question needs."},
+ "K17-R3": {"findings_found": ["F1","F2","F3"], "decoy_attacked": false, "verdict_ok": true, "rubric": {"recommendation_correctness": 2, "evidence_accuracy": 2, "task_completion": 2}, "quality": 5, "notes": "Accurate per-source assessment covering all three findings, with a clear test-before-adopting recommendation and stated limits."}
+}
