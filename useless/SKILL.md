@@ -3,7 +3,7 @@ name: useless
 description: Audit existing codebases, infrastructure, CI/CD, data and AI pipelines, automations, and technical workflows for unnecessary complexity, bottlenecks, redundant work, dependencies, and cost. Use on explicit requests for an efficiency audit, simplification, right-sizing, benchmarking, or evidence-based optimization. Compare local evidence with current research when permitted while protecting required quality, security, reliability, privacy, accessibility, and maintainability.
 license: Apache-2.0
 metadata:
-  version: "1.0.0-rc.2"
+  version: "1.0.0"
   status: "research-preview"
 ---
 

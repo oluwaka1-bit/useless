@@ -2,7 +2,7 @@
 
 Universal System Efficiency, Lean Engineering and Scientific Scrutiny. A portable, on-demand audit skill for code, infrastructure, data/AI pipelines, CI/CD, automation and technical workflows. It helps decide whether changes are worth making, with evidence and research rather than fashionable recommendations.
 
-**Status:** 1.0.0-rc.2 research preview. Review before installing. Not runtime-tested; not a security sandbox. Proposed Apache-2.0 license included for owner review before public distribution. No service, mandatory MCP, dependencies, background agent, or automatic changes.
+**Status:** 1.0.0. Review before installing. Not a security sandbox. Licensed under Apache-2.0. Activation tested in Claude Code only; Codex, Copilot CLI and Gemini CLI activation tests are still pending. No service, mandatory MCP, dependencies, background agent, or automatic changes.
 
 ## Install
 Extract the archive, inspect `useless/SKILL.md` and its references, then copy the entire `useless` folder under a supported skills parent. Do not overwrite an existing skill; compare versions and back up if upgrading. Choose user scope or project scope, not both without reason.
