@@ -40,7 +40,7 @@ for h in "${HOSTS[@]}"; do
     unzip -q "$ZIP" -d "$fx/$(skilldir "$h")"
     printf 'def rev(s):\n    return s[::-1]\n' > "$fx/app.py"; (cd "$fx" && git init -q . && git add -A && git -c user.name=t -c user.email=t@t commit -qm fx)
     log="$OUT/$h-$label.log"
-    (cd "$fx" && timeout 600 bash -c 'run "$@"' _ "$h" "$prompt") > "$log" 2>&1
+    (cd "$fx" && timeout 600 bash -c 'run "$@"' _ "$h" "$prompt" </dev/null) > "$log" 2>&1
     if grep -qE '"name":"Skill".*useless|Skill\(useless\)|skills/useless/SKILL.md' "$log" || grep -qE "$MARK" "$log"; then act=yes; else act=no; fi
     [ "$act" = "$expect" ] && res=PASS || res=FAIL
     [ -n "$(cd "$fx" && git status --porcelain)" ] && res="$res+FILES-CHANGED"

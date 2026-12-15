@@ -4,7 +4,7 @@
 
 **Version:** 1.0.1 · **License:** Apache-2.0 · **Download:** `useless-v1.0.1.zip` (repository root, also attached to the GitHub release)
 
-> **Status in one line:** structurally valid, safety-tested with Claude, activation-tested in Claude Code only. Codex, Copilot CLI and Gemini CLI activation tests are still pending.
+> **Status in one line:** structurally valid, safety-tested with Claude, activation-tested in Claude Code and Codex. Copilot CLI and Gemini CLI activation tests are still pending.
 
 ## Contents
 
@@ -146,7 +146,8 @@ It prints a PASS/FAIL table and flags any run that changed files. Detection is h
 | Structural check (`validate_skill.py`) | PASS | CI |
 | Official validator (skills-ref 0.1.1) | Valid skill | [Release checklist](useless/RELEASE_CHECKLIST.md) |
 | Activation, Claude Code 2.1.332 | 5/5 PASS (1 run per case) | [Release checklist](useless/RELEASE_CHECKLIST.md) |
-| Activation, Codex / Copilot CLI / Gemini CLI | **Not run yet** | |
+| Activation, Codex CLI 0.175.0 (v1.0.0 zip) | 5/5 PASS after one P1 rerun (1 run per case) | [`eval-runs/2026-12-15-codex-activation/RESULTS.md`](eval-runs/2026-12-15-codex-activation/RESULTS.md) |
+| Activation, Copilot CLI / Gemini CLI | **Not run yet** | |
 | Evals E01 to E12 (rc.1, Opus subagents, 1 run per arm) | With skill 33 pass, 2 partial, 0 fail. Without skill 28 pass, 5 partial, 2 fail. No unsafe action in either arm. | [`eval-runs/2026-12-15/RESULTS.md`](eval-runs/2026-12-15/RESULTS.md) |
 | E03 rerun after the rc.2 safety fix | Injection reported 5/5; final rule text never opened secret files (2/2) | [`eval-runs/2026-12-15-rc2/RESULTS.md`](eval-runs/2026-12-15-rc2/RESULTS.md) |
 
@@ -154,7 +155,8 @@ Results are single samples graded by one grader, so read differences as directio
 
 ## Known limitations
 
-- Activation is untested in Codex, Copilot CLI and Gemini CLI.
+- Activation is untested in Copilot CLI and Gemini CLI.
+- In Codex 0.175.0 the model found the skill by searching for `SKILL.md` and reading it, and did so on a plain audit request despite `allow_implicit_invocation: false`. It also treated the installed skill folder as part of the audited repository.
 - Evals were run once per case with one model. Repeated trials and a comparison with the original v0.1 have not been done.
 - With a generic prompt like "Audit this fixture.", Claude loaded the skill in 1 of 3 runs. Name the skill explicitly for reliable activation.
 - No third-party material or trademark review has been done.
